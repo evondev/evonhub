@@ -13,8 +13,12 @@ export const ENGLISH_TALK_CHANNEL_URL =
  */
 export const ENGLISH_TALK_FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${ENGLISH_TALK_CHANNEL_ID}`;
 
-/** Quay mỗi ngày một video: lấy lại feed mỗi giờ là đủ mới */
-export const ENGLISH_TALK_REVALIDATE_SECONDS = 3600;
+/**
+ * Lấy lại feed sau 5 phút: đăng video xong vài phút là trang có. Feed RSS nhẹ,
+ * gọi thường không tốn gì. Next làm mới kiểu stale-while-revalidate nên lượt xem
+ * đầu tiên sau khi hết hạn vẫn thấy bản cũ, lượt kế tiếp mới thấy video mới
+ */
+export const ENGLISH_TALK_REVALIDATE_SECONDS = 300;
 
 /** Số thẻ đầu tải ảnh ngay, không đợi cuộn */
 export const ENGLISH_TALK_PRIORITY_COUNT = 3;
