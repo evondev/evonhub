@@ -8,6 +8,7 @@ import {
   Languages,
   LayoutGrid,
   LibraryBig,
+  Mic,
   MessageCircleQuestion,
   MessageSquare,
   MessageSquareHeart,
@@ -86,6 +87,14 @@ export const menuLinks: MenuLinkItemProps[] = [
     section: "community",
     // Admin, expert không lên bảng: thanh dưới của họ chừa chỗ cho Quản lý
     isHideMobileForManager: true,
+  },
+  {
+    title: "Evon nói tiếng Anh",
+    icon: <Mic />,
+    url: "/evon-english",
+    section: "community",
+    // Thanh dưới đã đủ 6 mục, thêm nữa thì nhãn bị cắt hết
+    isHideOnMobile: true,
   },
   ...(IS_CHAT_ENABLED ? [chatMenuLink] : []),
   {

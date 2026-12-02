@@ -26,7 +26,7 @@ import Notification from "./notification";
 const MY_ORDERS_PATH = "/my-orders";
 const MY_ORDERS_TITLE = "Đơn hàng của tôi";
 
-// Trang tổng quan, Khóa học, Video, Trò chuyện, Xếp hạng, Đơn hàng, Quản lý thành viên, Quản lý bình luận không có đầu trang riêng nên tên nằm trên
+// Trang tổng quan, Khóa học, Video, Trò chuyện, Xếp hạng, Evon nói tiếng Anh, Đơn hàng, Quản lý thành viên, Quản lý bình luận không có đầu trang riêng nên tên nằm trên
 // thanh header (là <h1>). Các trang khác tự có tiêu đề, ghi thêm ở đây sẽ bị lặp.
 const HEADER_TITLE_PATHS = [
   "/",
@@ -34,6 +34,7 @@ const HEADER_TITLE_PATHS = [
   "/videos",
   "/chat",
   "/leaderboard",
+  "/evon-english",
   MY_ORDERS_PATH,
   "/admin/user/manage",
   "/admin/comment/manage",
