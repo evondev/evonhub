@@ -34,7 +34,7 @@ export interface UserLockTarget {
   email?: string;
 }
 
-export interface UserModelProps extends Document {
+export interface UserModelProps extends Document<string> {
   _id: string;
   clerkId: string;
   name: string;

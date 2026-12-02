@@ -13,7 +13,7 @@ export interface RatingModelProps extends Document {
 }
 export interface RatingItemData extends Omit<
   RatingModelProps,
-  "course" | "user"
+  "_id" | "course" | "user"
 > {
   _id: string;
   course: CourseItemData;

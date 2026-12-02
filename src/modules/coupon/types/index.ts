@@ -5,7 +5,7 @@ import { Document, Schema } from "mongoose";
 import { z } from "zod";
 import { createCouponSchema } from "../schemas";
 
-export interface CouponModelProps extends Document {
+export interface CouponModelProps extends Document<string> {
   _id: string;
   title: string;
   code: string;

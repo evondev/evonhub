@@ -13,7 +13,7 @@ export interface NotificationPayload {
   actorName?: string;
 }
 
-export interface NotificationModelProps extends Document {
+export interface NotificationModelProps extends Document<string> {
   _id: string;
   type?: NotificationType;
   data?: NotificationPayload;

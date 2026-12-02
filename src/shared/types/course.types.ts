@@ -48,7 +48,7 @@ export interface CourseModelProps extends Document {
 }
 
 export interface CourseItemData
-  extends Omit<CourseModelProps, "id" | "lecture"> {
+  extends Omit<CourseModelProps, "_id" | "id" | "lecture"> {
   _id: string;
   lecture: LectureItemData[];
 }
