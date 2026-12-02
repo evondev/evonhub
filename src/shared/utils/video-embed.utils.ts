@@ -27,11 +27,16 @@ export function getYoutubeVideoId(input: string): string {
   return "";
 }
 
+/** Ảnh thumbnail YouTube (480x360) từ id video 11 ký tự */
+export function buildYoutubeThumbnailUrl(youtubeId: string): string {
+  return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+}
+
 /** Ảnh thumbnail YouTube của link (480x360), rỗng khi không phải link YouTube */
 export function getYoutubeThumbnail(input: string): string {
   const youtubeId = getYoutubeVideoId(input);
 
-  return youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : "";
+  return youtubeId ? buildYoutubeThumbnailUrl(youtubeId) : "";
 }
 
 /** Link xem trên YouTube của link hoặc mã iframe, rỗng khi không phải link YouTube */
