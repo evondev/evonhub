@@ -1,7 +1,7 @@
 import { EUserPermission, EUserStatus } from "@/types/enums";
 import { Document, Schema } from "mongoose";
 
-export interface IUser extends Document {
+export interface IUser extends Document<string> {
   _id: string;
   clerkId: string;
   name: string;

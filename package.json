@@ -14,7 +14,6 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@clerk/clerk-sdk-node": "^5.1.6",
     "@clerk/nextjs": "^5.7.5",
     "@hookform/resolvers": "^3.3.4",
     "@mux/mux-node": "^8.5.4",
@@ -57,7 +56,6 @@
     "next": "14.2.26",
     "next-nprogress-bar": "^2.3.12",
     "next-themes": "^0.3.0",
-    "npm": "^10.8.3",
     "nuqs": "^2.4.0",
     "openai": "^7.47.0",
     "prismjs": "^1.29.0",
