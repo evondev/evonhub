@@ -31,6 +31,7 @@ import {
   OrderPaymentMethod,
   OrderStatus,
 } from "@/shared/constants/order.constants";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { UserRole, UserStatus } from "@/shared/constants/user.constants";
 import {
   buildStatusCountPipeline,
@@ -119,7 +120,9 @@ export async function fetchCourses({
     }
 
     const courses: CourseItemData[] = await CourseModel.find(query)
-      .select("title slug image level rating price salePrice views studyCount free")
+      .select(
+        "title slug image level rating price salePrice views studyCount free",
+      )
       .limit(limit)
       .skip(skip)
       .sort({ createdAt: -1 });
@@ -227,7 +230,9 @@ export async function fetchCoursesIncoming(): Promise<
       _destroy: false,
       ...COURSE_ONLY_QUERY,
     })
-      .select("title slug image level rating price salePrice views studyCount free")
+      .select(
+        "title slug image level rating price salePrice views studyCount free",
+      )
       .sort({ createdAt: -1 });
     return parseData(courses);
   } catch (error) {}
@@ -347,6 +352,12 @@ export async function handleEnrollCourse({
   courseId,
   couponCode,
 }: EnrollCourseProps): Promise<EnrollResponse | undefined> {
+  // Server action gọi thẳng được, ẩn nút mua thôi chưa đủ: chặn tạo đơn ở đây
+  if (!IS_PAYMENT_ENABLED)
+    return {
+      error: "Evonhub hiện chỉ có khóa học miễn phí",
+    };
+
   try {
     await connectToDatabase();
 
@@ -393,8 +404,7 @@ export async function handleEnrollCourse({
     const courseAuthor = await UserModel.findById(findCourse.author).select(
       "name username email role bank socials",
     );
-    const isManualPayment =
-      courseAuthor?.role === UserRole.Expert && total > 0;
+    const isManualPayment = courseAuthor?.role === UserRole.Expert && total > 0;
     const payee = isManualPayment
       ? toManualPaymentPayee(courseAuthor)
       : undefined;
@@ -662,6 +672,8 @@ export async function createVideo({
       // ảnh riêng, người sửa tự chọn ảnh hoặc bấm dùng ảnh mặc định
       image: "",
       author: currentAdmin._id,
+      // Không còn bán thì video mới mặc định miễn phí
+      free: !IS_PAYMENT_ENABLED,
       _destroy: false,
     });
 

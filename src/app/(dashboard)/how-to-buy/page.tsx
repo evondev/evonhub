@@ -1,3 +1,5 @@
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
+import { notFound } from "next/navigation";
 import { HowToBuyPage } from "@/modules/order/pages/how-to-buy";
 import { Metadata } from "next";
 
@@ -19,5 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function HowToBuyPageRoot() {
+  if (!IS_PAYMENT_ENABLED) notFound();
+
   return <HowToBuyPage />;
 }

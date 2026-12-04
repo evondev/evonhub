@@ -8,6 +8,7 @@ import { buildChangedFieldsDetail } from "@/modules/activity/utils/activity-deta
 import CourseModel from "@/modules/course/models";
 import UserModel from "@/modules/user/models";
 import { ActivityType } from "@/shared/constants/activity.constants";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { UserRole } from "@/shared/constants/user.constants";
 import { getCurrentCourseManager, getCurrentStaff } from "@/shared/libs/auth";
 import {
@@ -74,6 +75,8 @@ export async function createCourse({ title, slug, path }: CreateCourseParams) {
       _destroy: false,
       author: currentStaff._id,
       isMicro: true,
+      // Không còn bán thì khóa mới mặc định miễn phí, khỏi phải nhớ tích
+      free: !IS_PAYMENT_ENABLED,
     });
     await recordActivity({
       userId: currentStaff._id,

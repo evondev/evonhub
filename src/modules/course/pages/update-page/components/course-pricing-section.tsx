@@ -1,6 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { useFormContext, useWatch } from "react-hook-form";
 import { COURSE_FORM_CONTROL_CLASS_NAME } from "../../../constants";
 import type { CourseUpdateFormValues } from "../../../types";
@@ -32,7 +33,11 @@ export function CoursePricingSection({
     : "Số tiền học viên trả";
 
   return (
-    <CourseFormSection title="Giá và nút mua">
+    // Không còn bán: chỉ giữ ô Miễn phí để đổi khóa cũ sang miễn phí, ẩn giá
+    // và chữ trên nút mua
+    <CourseFormSection
+      title={IS_PAYMENT_ENABLED ? "Giá và nút mua" : "Miễn phí"}
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField
           control={control}
@@ -56,50 +61,63 @@ export function CoursePricingSection({
             </label>
           )}
         />
-        <FormField
-          control={control}
-          name="price"
-          render={({ field }) => (
-            <CourseField label="Giá bán" hint={isFree ? undefined : priceHint}>
-              <InputWithAddon
-                type="number"
-                inputMode="numeric"
-                min={0}
-                trailingText="đ"
-                disabled={isFree}
-                {...field}
-              />
-            </CourseField>
-          )}
-        />
-        <FormField
-          control={control}
-          name="salePrice"
-          render={({ field }) => (
-            <CourseField
-              label="Giá gốc"
-              hint={isFree ? undefined : "Hiện gạch ngang cạnh giá bán"}
-            >
-              <InputWithAddon
-                type="number"
-                inputMode="numeric"
-                min={0}
-                trailingText="đ"
-                disabled={isFree}
-                {...field}
-              />
-            </CourseField>
-          )}
-        />
-        <FormField
-          control={control}
-          name="cta"
-          render={({ field }) => (
-            <CourseField label="Chữ trên nút mua" hint="Ví dụ: Mua ngay, Đăng ký học">
-              <Input className={COURSE_FORM_CONTROL_CLASS_NAME} {...field} />
-            </CourseField>
-          )}
-        />
+        {IS_PAYMENT_ENABLED && (
+          <>
+            <FormField
+              control={control}
+              name="price"
+              render={({ field }) => (
+                <CourseField
+                  label="Giá bán"
+                  hint={isFree ? undefined : priceHint}
+                >
+                  <InputWithAddon
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    trailingText="đ"
+                    disabled={isFree}
+                    {...field}
+                  />
+                </CourseField>
+              )}
+            />
+            <FormField
+              control={control}
+              name="salePrice"
+              render={({ field }) => (
+                <CourseField
+                  label="Giá gốc"
+                  hint={isFree ? undefined : "Hiện gạch ngang cạnh giá bán"}
+                >
+                  <InputWithAddon
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    trailingText="đ"
+                    disabled={isFree}
+                    {...field}
+                  />
+                </CourseField>
+              )}
+            />
+            <FormField
+              control={control}
+              name="cta"
+              render={({ field }) => (
+                <CourseField
+                  label="Chữ trên nút mua"
+                  hint="Ví dụ: Mua ngay, Đăng ký học"
+                >
+                  <Input
+                    className={COURSE_FORM_CONTROL_CLASS_NAME}
+                    {...field}
+                  />
+                </CourseField>
+              )}
+            />
+          </>
+        )}
       </div>
     </CourseFormSection>
   );

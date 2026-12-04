@@ -1,4 +1,5 @@
 import { sendOrderReminders } from "@/modules/order/services/send-order-reminders.service";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { connectToDatabase } from "@/shared/libs";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -16,6 +17,11 @@ function isValidCronSecret(request: NextRequest): boolean {
 export async function GET(request: NextRequest) {
   if (!isValidCronSecret(request)) {
     return NextResponse.json({ success: false }, { status: 401 });
+  }
+
+  // Không còn bán thì không nhắc ai thanh toán nữa
+  if (!IS_PAYMENT_ENABLED) {
+    return NextResponse.json({ success: true, skipped: true });
   }
 
   try {

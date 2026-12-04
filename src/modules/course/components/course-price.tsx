@@ -1,3 +1,4 @@
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { formatThoundsand } from "@/utils";
 import { CourseItemData } from "../types";
 import { isCourseFree } from "../utils";
@@ -15,6 +16,10 @@ export function CoursePrice({ course }: CoursePriceProps) {
       </span>
     );
   }
+
+  // Không còn bán thì không hiện số tiền của khóa trả phí (khóa đó đã ẩn,
+  // đây chỉ là phòng hờ)
+  if (!IS_PAYMENT_ENABLED) return null;
 
   const hasOriginalPrice = course.salePrice > course.price;
 

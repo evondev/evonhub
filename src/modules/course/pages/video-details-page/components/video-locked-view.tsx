@@ -6,6 +6,7 @@ import { sanitizeHtml } from "@/shared/helpers";
 import { Clock, Lock } from "lucide-react";
 import type { VideoDetailsData } from "../../../types";
 import { getAverageRating } from "../../../utils";
+import { getVideoLockedNote } from "../../../utils/video-details.utils";
 import CourseReviews from "../../course-details-page/components/course-reviews";
 import CourseSection from "../../course-details-page/components/course-section";
 import { VideoBuyCard } from "./video-buy-card";
@@ -62,9 +63,7 @@ export function VideoLockedView({ video, reviews }: VideoLockedViewProps) {
           ) : (
             <Lock className="size-4 shrink-0" aria-hidden />
           )}
-          {video.isComingSoon
-            ? "Video sắp ra mắt, nội dung đang được chuẩn bị."
-            : "Mua video để xem toàn bộ video và nội dung đi kèm."}
+          {getVideoLockedNote(video.isComingSoon)}
         </p>
         <CourseReviews reviews={reviews} ratingAverage={ratingAverage} />
       </div>

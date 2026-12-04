@@ -1,4 +1,5 @@
 import type { CoursePurchase, VideoDetailsData } from "../../../types";
+import { getVideoBuyNote } from "../../../utils/video-details.utils";
 import CourseBuyButton from "../../course-details-page/components/course-buy-button";
 import CourseBuyMedia from "../../course-details-page/components/course-buy-media";
 import CourseBuyPrice from "../../course-details-page/components/course-buy-price";
@@ -15,7 +16,11 @@ export interface VideoBuyCardProps {
 export function VideoBuyCard({ video, purchase }: VideoBuyCardProps) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-surface">
-      <CourseBuyMedia title={video.title} intro={video.intro} image={video.image} />
+      <CourseBuyMedia
+        title={video.title}
+        intro={video.intro}
+        image={video.image}
+      />
       <div className="flex flex-col gap-4 p-4 sm:p-5">
         <CourseBuyPrice
           isFree={video.isFree}
@@ -33,9 +38,7 @@ export function VideoBuyCard({ video, purchase }: VideoBuyCardProps) {
           className="w-full"
         />
         <p className="text-pretty text-sm text-muted">
-          {video.isComingSoon
-            ? "Video đang được hoàn thiện, quay lại sau để xem nhé."
-            : "Mua một lần, xem lại video và nội dung đi kèm bất cứ lúc nào."}
+          {getVideoBuyNote(video.isComingSoon)}
         </p>
       </div>
     </div>
