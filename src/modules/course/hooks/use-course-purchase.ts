@@ -3,7 +3,10 @@
 import { handleCheckCoupon } from "@/modules/coupon/actions";
 import { userMutationEnrollCourse } from "@/modules/course/services/data/mutation-enroll";
 import { userMutationEnrollFree } from "@/modules/course/services/data/mutation-enroll-free.data";
-import { MAXIUM_DISCOUNT } from "@/shared/constants/common.constants";
+import {
+  IS_PAYMENT_ENABLED,
+  MAXIUM_DISCOUNT,
+} from "@/shared/constants/common.constants";
 import { CouponType } from "@/shared/constants/coupon.constants";
 import { useAuthGuard } from "@/shared/hooks";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -64,7 +67,7 @@ export function useCoursePurchase({
   }
 
   useEffect(() => {
-    if (!appliedCoupon || !courseId) return;
+    if (!IS_PAYMENT_ENABLED || !appliedCoupon || !courseId) return;
 
     async function applyCoupon() {
       const response = await handleCheckCoupon({

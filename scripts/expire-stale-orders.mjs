@@ -5,6 +5,7 @@
  *   node scripts/expire-stale-orders.mjs --apply   # thực sự ghi vào DB
  *
  * Không đụng tới đơn APPROVED / REJECTED / EXPIRED và không xóa cứng bản ghi.
+ * Đơn đã nhận một phần tiền (chuyển thiếu) được in riêng để admin xử lý tay.
  */
 import { readFileSync } from "node:fs";
 import mongoose from "mongoose";
@@ -39,7 +40,16 @@ async function main() {
   };
 
   const staleOrders = await orders
-    .find(query, { projection: { user: 1, course: 1, total: 1, createdAt: 1 } })
+    .find(query, {
+      projection: {
+        user: 1,
+        course: 1,
+        code: 1,
+        total: 1,
+        paidAmount: 1,
+        createdAt: 1,
+      },
+    })
     .toArray();
 
   const uniqueUsers = new Set(staleOrders.map((order) => String(order.user)));
@@ -65,6 +75,22 @@ async function main() {
 
   if (oldestOrder) {
     console.log(`Đơn cũ nhất:       ${oldestOrder.createdAt.toISOString()}`);
+  }
+
+  // Khách đã chuyển một phần tiền: hết hạn đơn thì họ mất cả tiền lẫn khóa,
+  // admin phải hoàn tiền hoặc cấp khóa tay
+  const partiallyPaidOrders = staleOrders.filter(
+    (order) => (order.paidAmount || 0) > 0
+  );
+
+  if (partiallyPaidOrders.length) {
+    console.log(`\nĐơn đã nhận một phần tiền, cần xử lý tay:`);
+
+    partiallyPaidOrders.forEach((order) => {
+      console.log(
+        `  ${order.code}: đã nhận ${formatMoney(order.paidAmount)}/${formatMoney(order.total)} VNĐ`
+      );
+    });
   }
 
   if (!staleOrders.length) {

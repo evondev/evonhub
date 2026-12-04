@@ -5,6 +5,7 @@ import { FeedbackPrompt } from "@/modules/feedback/components";
 import { ProductLogo } from "@/shared/components/product-logo";
 import {
   DASHBOARD_PATH,
+  IS_PAYMENT_ENABLED,
   menuLinks,
 } from "@/shared/constants/common.constants";
 import { useLessonDetailsPath } from "@/shared/hooks";
@@ -127,11 +128,13 @@ export const Header = () => {
                       labelIcon={<CircleUser className="size-4" />}
                       href="/profile"
                     />
-                    <UserButton.Link
-                      label={MY_ORDERS_TITLE}
-                      labelIcon={<Receipt className="size-4" />}
-                      href={MY_ORDERS_PATH}
-                    />
+                    {IS_PAYMENT_ENABLED && (
+                      <UserButton.Link
+                        label={MY_ORDERS_TITLE}
+                        labelIcon={<Receipt className="size-4" />}
+                        href={MY_ORDERS_PATH}
+                      />
+                    )}
                   </UserButton.MenuItems>
                 </UserButton>
               </div>

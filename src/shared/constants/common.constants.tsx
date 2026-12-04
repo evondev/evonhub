@@ -31,6 +31,12 @@ export const CHAT_PATH = "/chat";
 // Bật lại thì đổi thành true
 export const IS_CHAT_ENABLED = false;
 
+// Evonhub chỉ còn khóa miễn phí: tắt mọi thứ dính tới mua bán (trang đơn hàng,
+// hướng dẫn mua, mã giảm giá, nút mua, giá tiền, tạo đơn, email nhắc đơn).
+// Webhook SePay vẫn chạy để đơn cũ lỡ chuyển tiền vẫn được mở khóa.
+// Bật lại bán thì đổi thành true
+export const IS_PAYMENT_ENABLED = false;
+
 // Trang luyện nói tiếng Anh, mở ở tab mới từ sidebar
 export const SPEAK_NOW_URL = "https://speaknowenglish.org";
 

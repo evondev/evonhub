@@ -1,3 +1,4 @@
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { cn } from "@/shared/utils";
 import { formatThoundsand } from "@/utils";
 import CourseBuyButton, { CourseBuyButtonProps } from "./course-buy-button";
@@ -24,6 +25,7 @@ export default function CourseBuyBar({
 }: CourseBuyBarProps) {
   const { isFree, isOwned, isComingSoon, purchase } = buyButtonProps;
   const hasSalePrice = salePrice > 0;
+  const shouldShowPrice = isFree || IS_PAYMENT_ENABLED;
 
   if (isComingSoon) return null;
 
@@ -40,7 +42,7 @@ export default function CourseBuyBar({
           Bạn đã sở hữu khóa này
         </p>
       )}
-      {!isOwned && (
+      {!isOwned && shouldShowPrice && (
         <div className="min-w-0">
           {isFree && (
             <p className="font-display text-lg font-semibold text-emerald-700 dark:text-emerald-400">

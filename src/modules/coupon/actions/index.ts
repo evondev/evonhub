@@ -2,6 +2,7 @@
 
 import CourseModel from "@/modules/course/models";
 import UserModel from "@/modules/user/models";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { CouponStatus } from "@/shared/constants/coupon.constants";
 import { UserRole } from "@/shared/constants/user.constants";
 import { parseData } from "@/shared/helpers";
@@ -110,6 +111,8 @@ export async function handleCheckCoupon({
   code,
   courseId,
 }: FetchCouponProps): Promise<CouponItemData | undefined> {
+  if (!IS_PAYMENT_ENABLED) return;
+
   try {
     await connectToDatabase();
     const findCoupon: CouponItemData | null = await CouponModel.findOne({

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import type { CoursePurchase } from "@/modules/course/types";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { cn } from "@/shared/utils";
 import Link from "next/link";
 
@@ -52,6 +53,15 @@ export default function CourseBuyButton({
         isLoading={purchase.isEnrollingFree}
       >
         Hốt ngay
+      </Button>
+    );
+  }
+
+  // Khóa trả phí lỡ còn hiện ra khi đã ngừng bán: không cho bấm mua
+  if (!IS_PAYMENT_ENABLED) {
+    return (
+      <Button variant="primary" disabled className={buttonClassName}>
+        Chưa mở đăng ký
       </Button>
     );
   }

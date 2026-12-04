@@ -3,6 +3,7 @@ import { useUserContext } from "@/components/user-context";
 import { useQueryUserCourseProgress } from "@/modules/user/services";
 import { ProgressBar } from "@/shared/components/common";
 import { CourseCover } from "@/shared/components/course";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { cn } from "@/shared/utils";
 import { formatThoundsand } from "@/utils";
 import { Star } from "lucide-react";
@@ -28,6 +29,7 @@ export function CourseItem({
   const ratings = data.rating || [];
   const isFree = isCourseFree(data);
   const hasOriginalPrice = !isFree && data.salePrice > data.price;
+  const shouldShowPrice = isFree || IS_PAYMENT_ENABLED;
   const { userInfo } = useUserContext();
   const { data: userProgress } = useQueryUserCourseProgress({
     userId: userInfo?._id || "",
@@ -69,22 +71,24 @@ export function CourseItem({
               {formatThoundsand(data.views)} lượt xem
             </span>
           ) : (
-            <span className="flex min-w-0 items-baseline gap-2">
-              <span
-                className={cn(
-                  "text-base font-semibold tabular-nums",
-                  isFree && "text-emerald-700 dark:text-emerald-400",
-                  !isFree && "text-foreground",
-                )}
-              >
-                {isFree ? "Miễn phí" : `${formatThoundsand(data.price)} đ`}
-              </span>
-              {hasOriginalPrice && (
-                <span className="hidden text-xs tabular-nums text-muted line-through sm:inline">
-                  {formatThoundsand(data.salePrice)} đ
+            shouldShowPrice && (
+              <span className="flex min-w-0 items-baseline gap-2">
+                <span
+                  className={cn(
+                    "text-base font-semibold tabular-nums",
+                    isFree && "text-emerald-700 dark:text-emerald-400",
+                    !isFree && "text-foreground",
+                  )}
+                >
+                  {isFree ? "Miễn phí" : `${formatThoundsand(data.price)} đ`}
                 </span>
-              )}
-            </span>
+                {hasOriginalPrice && (
+                  <span className="hidden text-xs tabular-nums text-muted line-through sm:inline">
+                    {formatThoundsand(data.salePrice)} đ
+                  </span>
+                )}
+              </span>
+            )
           )}
           {!shouldHideInfo && ratings.length > 0 && (
             <span className="inline-flex shrink-0 items-center gap-1 text-xs tabular-nums text-muted">

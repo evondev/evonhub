@@ -1,4 +1,5 @@
 import { getDiscountLabel } from "@/modules/course/utils";
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { cn } from "@/shared/utils";
 import { formatThoundsand } from "@/utils";
 
@@ -18,6 +19,8 @@ export default function CourseBuyPrice({
   discount,
 }: CourseBuyPriceProps) {
   const hasSalePrice = salePrice > 0;
+
+  if (!isFree && !IS_PAYMENT_ENABLED) return null;
   const discountLabel = isFree
     ? ""
     : getDiscountLabel({ isFree, price, salePrice });

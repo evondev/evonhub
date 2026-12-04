@@ -1,3 +1,4 @@
+import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
 import { cn } from "@/shared/utils";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -9,8 +10,8 @@ import {
 import { LandingSectionHeading } from "./landing-section-heading";
 
 /**
- * Ba bước đăng ký học trên một đường nối có tia sáng chạy qua (từ md). Nói rõ
- * khóa miễn phí và khóa trả phí
+ * Ba bước đăng ký học trên một đường nối có tia sáng chạy qua (từ md). Link
+ * hướng dẫn mua chỉ hiện khi còn bán khóa trả phí
  */
 export function LandingPurchaseSteps() {
   return (
@@ -20,7 +21,7 @@ export function LandingPurchaseSteps() {
       <LandingSectionHeading
         eyebrow="Đăng ký học"
         title="Ba bước là vào học."
-        mutedTitle="Khóa miễn phí không cần chuyển khoản."
+        mutedTitle="Miễn phí, không cần chuyển khoản."
         isCentered
       />
       <div className="relative mt-12 sm:mt-16">
@@ -50,15 +51,17 @@ export function LandingPurchaseSteps() {
           ))}
         </ol>
       </div>
-      <div className="mt-12 flex justify-center">
-        <Link
-          href="/how-to-buy"
-          className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-violet-300 hover:underline"
-        >
-          Hướng dẫn mua khóa trả phí, có ảnh
-          <ArrowRight className="size-4" />
-        </Link>
-      </div>
+      {IS_PAYMENT_ENABLED && (
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/how-to-buy"
+            className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-violet-300 hover:underline"
+          >
+            Hướng dẫn mua khóa trả phí, có ảnh
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

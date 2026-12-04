@@ -1,10 +1,13 @@
 import { ORDER_SUPPORT_URL } from "@/modules/order/constants/order-details.constants";
-import { SPEAK_NOW_URL } from "@/shared/constants/common.constants";
+import {
+  IS_PAYMENT_ENABLED,
+  SPEAK_NOW_URL,
+} from "@/shared/constants/common.constants";
 import {
   Gift,
+  InfinityIcon,
   MessagesSquare,
   PlayCircle,
-  QrCode,
   Route,
   Trophy,
 } from "lucide-react";
@@ -157,9 +160,9 @@ export const ctaPixelTwinkleDelayClassNames: string[] = [
 export const landingFeatures: LandingFeature[] = [
   {
     icon: PlayCircle,
-    title: "Học thử trước khi mua",
+    title: "Học thử không cần đăng nhập",
     description:
-      "Mở trang khóa học rồi bấm Học thử để xem bài mẫu ngay, không cần đăng nhập.",
+      "Mở trang khóa học rồi bấm Học thử để xem bài mẫu ngay, chưa cần tạo tài khoản.",
   },
   {
     icon: Route,
@@ -181,15 +184,15 @@ export const landingFeatures: LandingFeature[] = [
   },
   {
     icon: Gift,
-    title: "Khóa miễn phí, không chuyển khoản",
+    title: "Miễn phí, nhận là học",
     description:
-      "Bấm đăng ký là có đơn 0đ. Đơn được duyệt thì khóa vào Khu vực học tập.",
+      "Bấm Hốt ngay là khóa vào Khu vực học tập luôn, không chờ duyệt, không mất đồng nào.",
   },
   {
-    icon: QrCode,
-    title: "Trả một lần, không gói tháng",
+    icon: InfinityIcon,
+    title: "Học không hết hạn",
     description:
-      "Khóa trả phí chỉ trả một lần, quét QR là khóa tự mở. Không có gói thành viên.",
+      "Khóa nằm trong tài khoản của bạn, học lại bao nhiêu lần cũng được, không phải gia hạn.",
   },
 ];
 
@@ -222,7 +225,7 @@ export const instructorStats: InstructorStat[] = [
   },
 ];
 
-// ----- Mua thế nào -----
+// ----- Bắt đầu học thế nào -----
 
 export const purchaseSteps: PurchaseStep[] = [
   {
@@ -230,14 +233,13 @@ export const purchaseSteps: PurchaseStep[] = [
     description: "Đăng ký tài khoản EvonHub, không mất phí.",
   },
   {
-    title: "Mở khóa, bấm đăng ký",
+    title: "Mở khóa, bấm Hốt ngay",
     description:
-      "Khóa miễn phí tạo đơn 0đ, không cần chuyển khoản. Khóa trả phí thì quét QR với nội dung là mã đơn.",
+      "Chọn khóa muốn học rồi bấm Hốt ngay. Không chuyển khoản, không chờ duyệt.",
   },
   {
     title: "Vào Khu vực học tập",
-    description:
-      "Đơn miễn phí được duyệt, hoặc hệ thống nhận được tiền, là khóa nằm ngay trong Khu vực học tập.",
+    description: "Khóa nằm ngay trong Khu vực học tập, mở ra là học được luôn.",
   },
 ];
 
@@ -245,19 +247,19 @@ export const purchaseSteps: PurchaseStep[] = [
 
 export const faqItems: FaqItem[] = [
   {
-    question: "Khóa miễn phí thì đăng ký thế nào?",
+    question: "Học trên EvonHub có mất phí không?",
     answer:
-      "Mở trang khóa học rồi bấm đăng ký. Hệ thống tạo đơn 0đ, không cần chuyển khoản. Đơn được duyệt thì khóa vào Khu vực học tập.",
+      "Không. Các khóa trên EvonHub đều miễn phí, bạn chỉ cần tạo tài khoản.",
+  },
+  {
+    question: "Đăng ký khóa học thế nào?",
+    answer:
+      "Mở trang khóa học rồi bấm Hốt ngay. Khóa vào Khu vực học tập luôn, không cần chuyển khoản hay chờ duyệt.",
   },
   {
     question: "Đăng ký rồi thì học được bao lâu?",
     answer:
       "Khóa nằm trong tài khoản của bạn, không có hạn dùng và không phải gia hạn.",
-  },
-  {
-    question: "Khóa trả phí chuyển khoản xong bao lâu thì vào học?",
-    answer:
-      "Chuyển đúng số tiền với nội dung là mã đơn thì khóa tự mở ngay khi hệ thống nhận được tiền. Đơn được giữ trong 24 giờ.",
   },
   {
     question: "Có được học thử trước không?",
@@ -268,11 +270,6 @@ export const faqItems: FaqItem[] = [
     question: "Mới bắt đầu thì nên học khóa nào?",
     answer:
       "Bắt đầu với khóa JavaScript cơ bản cho người mới, sau đó tới ReactJS cơ bản rồi Next.js.",
-  },
-  {
-    question: "Có gói thành viên học tất cả các khóa không?",
-    answer:
-      "Không. Mỗi khóa đăng ký riêng. Khóa trả phí trả một lần, không có gói tháng hay gói năm.",
   },
   {
     question: "Học bị kẹt thì hỏi ở đâu?",
@@ -296,7 +293,9 @@ export const landingFooterColumns: LandingFooterColumn[] = [
   {
     title: "Hỗ trợ",
     links: [
-      { title: "Hướng dẫn mua khóa", url: "/how-to-buy" },
+      ...(IS_PAYMENT_ENABLED
+        ? [{ title: "Hướng dẫn mua khóa", url: "/how-to-buy" }]
+        : []),
       { title: "Nhắn Facebook", url: FACEBOOK_SUPPORT_URL, isExternal: true },
     ],
   },
