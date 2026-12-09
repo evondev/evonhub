@@ -37,6 +37,13 @@ export const IS_CHAT_ENABLED = false;
 // Bật lại bán thì đổi thành true
 export const IS_PAYMENT_ENABLED = false;
 
+// Evonhub ngừng phát triển: không giới thiệu khóa nào nữa. "/" chuyển sang
+// dashboard, ẩn danh sách khóa, video, trang chi tiết khóa với ai chưa có khóa,
+// bảng xếp hạng (cả trang nhà, panel "Tuần này"), Evon nói tiếng Anh; chặn đăng
+// ký khóa ở server, hiện banner thông báo. Người đã có khóa vẫn học bình thường.
+// Mở lại thì đổi thành true
+export const IS_CATALOG_ENABLED = false;
+
 // Trang luyện nói tiếng Anh, mở ở tab mới từ sidebar
 export const SPEAK_NOW_URL = "https://speaknowenglish.org";
 
@@ -60,18 +67,8 @@ const chatMenuLink: MenuLinkItemProps = {
   section: "community",
 };
 
-export const menuLinks: MenuLinkItemProps[] = [
-  {
-    title: "Dashboard",
-    icon: <Home />,
-    url: DASHBOARD_PATH,
-  },
-  {
-    title: "Khu vực học tập",
-    mobileTitle: "Học tập",
-    icon: <BookOpen />,
-    url: "/study",
-  },
+// Danh sách khóa và video: ẩn khi Evonhub ngừng giới thiệu khóa
+const catalogMenuLinks: MenuLinkItemProps[] = [
   {
     title: "Danh sách khóa học",
     mobileTitle: "Khóa học",
@@ -86,6 +83,10 @@ export const menuLinks: MenuLinkItemProps[] = [
     activePathPrefix: "/video/",
     isHideMobileForManager: true,
   },
+];
+
+// Xếp hạng và Evon nói tiếng Anh: ẩn khi Evonhub ngừng phát triển
+const communityMenuLinks: MenuLinkItemProps[] = [
   {
     title: "Xếp hạng",
     icon: <Trophy />,
@@ -102,6 +103,22 @@ export const menuLinks: MenuLinkItemProps[] = [
     // Thanh dưới đã đủ 6 mục, thêm nữa thì nhãn bị cắt hết
     isHideOnMobile: true,
   },
+];
+
+export const menuLinks: MenuLinkItemProps[] = [
+  {
+    title: "Dashboard",
+    icon: <Home />,
+    url: DASHBOARD_PATH,
+  },
+  {
+    title: "Khu vực học tập",
+    mobileTitle: "Học tập",
+    icon: <BookOpen />,
+    url: "/study",
+  },
+  ...(IS_CATALOG_ENABLED ? catalogMenuLinks : []),
+  ...(IS_CATALOG_ENABLED ? communityMenuLinks : []),
   ...(IS_CHAT_ENABLED ? [chatMenuLink] : []),
   {
     title: "Học tiếng Anh",

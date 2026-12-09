@@ -1,6 +1,9 @@
 "use client";
 import { useUserContext } from "@/components/user-context";
-import { FeatureAnnouncementDialog } from "@/modules/announcement/components";
+import {
+  FeatureAnnouncementDialog,
+  SunsetBanner,
+} from "@/modules/announcement/components";
 // Import thẳng từ file: barrel của chat kéo theo code của trang chat
 import { ChatHostBubble } from "@/modules/chat/components/chat-host-bubble";
 import { CHAT_HOST_ROLES } from "@/modules/chat/constants/chat-role.constants";
@@ -15,6 +18,7 @@ import { Sidebar } from "@/shared/components/common/sidebar";
 import { MobileNavigation } from "@/shared/components/common/mobile-navigation";
 import {
   CHAT_PATH,
+  IS_CATALOG_ENABLED,
   IS_CHAT_ENABLED,
 } from "@/shared/constants/common.constants";
 import { UserStatus } from "@/shared/constants/user.constants";
@@ -75,6 +79,8 @@ export default function DashboardLayout({
               "max-w-[1600px] p-4 sm:p-6 lg:pb-4 lg:pl-6 lg:pr-4 lg:pt-8",
           )}
         >
+          {/* Báo Evonhub ngưng khóa Evondev. Trang học không hiện: đang học thì không chen chữ chạy */}
+          {!IS_CATALOG_ENABLED && !isLessonPage && <SunsetBanner />}
           {children}
           {/* Trang học bài thoát bằng logo trên header, không cần thanh dưới */}
           {!isLessonPage && (
@@ -86,8 +92,11 @@ export default function DashboardLayout({
           {IS_CHAT_ENABLED && chatHost && !isChatHostViewer && (
             <ChatHostBubble host={chatHost} />
           )}
-          {/* Trang học không bật: đang xem video thì để trang khác mới giới thiệu */}
-          <FeatureAnnouncementDialog isEnabled={!isLessonPage} />
+          {/* Trang học không bật: đang xem video thì để trang khác mới giới thiệu.
+              Ngừng giới thiệu khóa thì video cũng ẩn, tắt luôn hộp, nhường chỗ cho banner */}
+          <FeatureAnnouncementDialog
+            isEnabled={IS_CATALOG_ENABLED && !isLessonPage}
+          />
         </section>
       </Main>
     </>

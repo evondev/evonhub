@@ -1,11 +1,37 @@
 import { GraduationCap, Rocket, Sparkles } from "lucide-react";
+import { commonPath } from "@/constants";
 import {
+  ClosedNoticeContent,
   PartnerLink,
   PreviewCourseProgress,
   PreviewCourseSeed,
   PreviewStateLink,
   RoadmapStepConfig,
 } from "../types";
+
+// ----- Evonhub ngừng giới thiệu khóa (IS_CATALOG_ENABLED tắt) -----
+const MOVED_COURSES_NOTE =
+  "Các khóa học của Evondev sẽ được upload dần lên Udemy (FREE) và YouTube để các bạn tiện học hơn.";
+
+// Khách chưa đăng nhập
+export const CLOSED_GUEST_NOTICE: ClosedNoticeContent = {
+  title: "Evonhub không nhận học viên mới",
+  description: `${MOVED_COURSES_NOTE} Nếu bạn đã có khóa trên Evonhub, đăng nhập để học tiếp nhé.`,
+  action: { label: "Đăng nhập", href: commonPath.LOGIN },
+};
+
+// Đã đăng nhập nhưng chưa có khóa nào
+export const CLOSED_NO_COURSE_NOTICE: ClosedNoticeContent = {
+  title: "Evonhub không nhận đăng ký khóa mới",
+  description: MOVED_COURSES_NOTE,
+};
+
+// Có khóa nhưng đã học xong hết: dashboard không còn khóa đang học để hiện
+export const CLOSED_ALL_DONE_NOTICE: ClosedNoticeContent = {
+  title: "Bạn đã học xong các khóa của mình",
+  description: "Muốn ôn lại bài thì vào Khu vực học tập nhé.",
+  action: { label: "Vào khu vực học tập", href: "/study" },
+};
 
 export const partnerLinks: PartnerLink[] = [
   { name: "Mayashare", url: "https://vncreatorpreneur.com/" },

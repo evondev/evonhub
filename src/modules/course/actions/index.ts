@@ -31,7 +31,10 @@ import {
   OrderPaymentMethod,
   OrderStatus,
 } from "@/shared/constants/order.constants";
-import { IS_PAYMENT_ENABLED } from "@/shared/constants/common.constants";
+import {
+  IS_CATALOG_ENABLED,
+  IS_PAYMENT_ENABLED,
+} from "@/shared/constants/common.constants";
 import { UserRole, UserStatus } from "@/shared/constants/user.constants";
 import {
   buildStatusCountPipeline,
@@ -290,6 +293,13 @@ export async function fetchCourseBySlug(
 export async function handleEnrollFree({
   slug,
 }: EnrollFreeProps): Promise<EnrollFreeResponse | undefined> {
+  // Ẩn nút chưa đủ: server action vẫn gọi thẳng được
+  if (!IS_CATALOG_ENABLED)
+    return {
+      type: "error",
+      message: "Evonhub không nhận đăng ký khóa mới",
+    };
+
   try {
     await connectToDatabase();
 
