@@ -1,3 +1,4 @@
+import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import CourseMetaRow, { CourseMetaRowProps } from "./course-meta-row";
@@ -10,15 +11,20 @@ export default function CourseDetailsHeader({
   title,
   ...metaRowProps
 }: CourseDetailsHeaderProps) {
+  // Ngừng giới thiệu khóa thì không còn trang danh sách: cấp cha là Khu vực học tập
+  const parentLink = IS_CATALOG_ENABLED
+    ? { href: "/explore", label: "Danh sách khóa học" }
+    : { href: "/study", label: "Khu vực học tập" };
+
   return (
     <header className="min-w-0">
       {/* Đường dẫn chỉ ghi cấp cha; tên khóa nằm ngay dưới */}
       <nav aria-label="Đường dẫn" className="flex h-8 items-center">
         <Link
-          href="/explore"
+          href={parentLink.href}
           className="inline-flex h-8 items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
         >
-          Danh sách khóa học
+          {parentLink.label}
           <ChevronRight className="size-4" aria-hidden />
         </Link>
       </nav>

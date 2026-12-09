@@ -28,6 +28,17 @@ export interface ResumeLessonSummary {
   isLoading: boolean;
 }
 
+/** Chữ của khối thông báo khi Evonhub không nhận học viên mới */
+export interface ClosedNoticeContent {
+  title: string;
+  description: string;
+  /** Không có thì khối không có nút */
+  action?: {
+    label: string;
+    href: string;
+  };
+}
+
 export interface PartnerLink {
   name: string;
   url: string;

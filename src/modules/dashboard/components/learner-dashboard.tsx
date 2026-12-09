@@ -1,13 +1,15 @@
 import { buildCatalogStats } from "@/modules/course/utils";
 import { CourseItemData } from "@/modules/course/types";
+import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
 import { cn } from "@/shared/utils";
 import { ReactNode, Suspense } from "react";
-import { IN_PROGRESS_COURSE_LIMIT } from "../constants";
+import { CLOSED_ALL_DONE_NOTICE, IN_PROGRESS_COURSE_LIMIT } from "../constants";
 import { DashboardCourseProgress, RoadmapStepConfig } from "../types";
 import {
   buildRoadmapSteps,
   hasEnoughRoadmapSteps,
 } from "../utils";
+import { ClosedNotice } from "./closed-notice";
 import { CourseCatalogSection } from "./course-catalog-section";
 import { CourseProgressCard } from "./course-progress-card";
 import { LearnerHero } from "./learner-hero";
@@ -83,12 +85,20 @@ export function LearnerDashboard({
           courses={otherInProgressCourses.slice(0, IN_PROGRESS_COURSE_LIMIT)}
         />
       )}
+      {/* Ngừng giới thiệu khóa: học xong hết thì không còn gì ở trên, chỉ lối vào ôn lại */}
+      {!IS_CATALOG_ENABLED && !heroCourse && (
+        <ClosedNotice content={CLOSED_ALL_DONE_NOTICE} />
+      )}
       {videoSection}
-      {hasRoadmap && <RoadmapSection steps={roadmapSteps} />}
-      <CourseCatalogSection courses={catalogCourses} />
-      <Suspense fallback={null}>
-        <TestimonialsSection stats={buildCatalogStats(catalogCourses)} />
-      </Suspense>
+      {IS_CATALOG_ENABLED && hasRoadmap && (
+        <RoadmapSection steps={roadmapSteps} />
+      )}
+      {IS_CATALOG_ENABLED && <CourseCatalogSection courses={catalogCourses} />}
+      {IS_CATALOG_ENABLED && (
+        <Suspense fallback={null}>
+          <TestimonialsSection stats={buildCatalogStats(catalogCourses)} />
+        </Suspense>
+      )}
       <PartnerFooter />
     </div>
   );

@@ -6,6 +6,7 @@ import {
 } from "@/modules/leaderboard/components";
 import { isLeaderboardParticipant } from "@/modules/leaderboard/utils";
 import { fetchUserCoursesContinue } from "@/modules/user/actions";
+import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
 import { CourseStatus } from "@/shared/constants/course.constants";
 import { UserRole } from "@/shared/constants/user.constants";
 import { UserItemData } from "@/shared/types/user.types";
@@ -14,6 +15,7 @@ import { Suspense } from "react";
 import { CATALOG_COURSE_LIMIT, LEARNER_COURSE_FETCH_LIMIT } from "../constants";
 import { DashboardCourseProgress } from "../types";
 import { getFirstName } from "../utils";
+import { ClosedDashboard } from "./closed-dashboard";
 import { DashboardVideoSection } from "./dashboard-video-section";
 import { LearnerDashboard } from "./learner-dashboard";
 import { LearnerErrorDashboard } from "./learner-error-dashboard";
@@ -35,11 +37,14 @@ export async function LearnerOverview({ clerkUserId }: LearnerOverviewProps) {
       userId: clerkUserId,
       limit: LEARNER_COURSE_FETCH_LIMIT,
     }),
-    fetchCourses({
-      status: CourseStatus.Approved,
-      limit: CATALOG_COURSE_LIMIT,
-      isAll: false,
-    }),
+    // Ngừng giới thiệu khóa: không cần danh sách khóa public
+    IS_CATALOG_ENABLED
+      ? fetchCourses({
+          status: CourseStatus.Approved,
+          limit: CATALOG_COURSE_LIMIT,
+          isAll: false,
+        })
+      : Promise.resolve([]),
     currentUser(),
   ]);
   const catalogCourses = catalogResult || [];
@@ -49,6 +54,8 @@ export async function LearnerOverview({ clerkUserId }: LearnerOverviewProps) {
   );
 
   if (user === null) {
+    if (!IS_CATALOG_ENABLED) return <ClosedDashboard firstName={firstName} />;
+
     return (
       <OutsiderDashboard
         firstName={firstName}
@@ -63,8 +70,10 @@ export async function LearnerOverview({ clerkUserId }: LearnerOverviewProps) {
 
   // Expert không được ghi phút học nên không có panel "Tuần này". Admin cũng
   // không được ghi phút nhưng vẫn thấy panel để xem UI như người học.
+  // Ngừng phát triển thì không còn bảng xếp hạng, panel cũng ẩn
   const canSeeLeaderboard =
-    isLeaderboardParticipant(user.role) || user.role === UserRole.Admin;
+    IS_CATALOG_ENABLED &&
+    (isLeaderboardParticipant(user.role) || user.role === UserRole.Admin);
   const weekProgress = canSeeLeaderboard ? (
     <Suspense fallback={<WeekProgressSkeleton />}>
       <WeekProgressPanel userId={String(user._id)} />
@@ -75,6 +84,15 @@ export async function LearnerOverview({ clerkUserId }: LearnerOverviewProps) {
     // Người học chưa có khóa thì chưa cần panel này; admin thường không mua
     // khóa nên vẫn cho thấy
     const isAdmin = user.role === UserRole.Admin;
+
+    if (!IS_CATALOG_ENABLED) {
+      return (
+        <ClosedDashboard
+          firstName={firstName}
+          weekProgress={isAdmin ? weekProgress : undefined}
+        />
+      );
+    }
 
     return (
       <OutsiderDashboard
@@ -107,9 +125,12 @@ export async function LearnerOverview({ clerkUserId }: LearnerOverviewProps) {
       firstName={firstName}
       weekProgress={weekProgress}
       videoSection={
-        <Suspense fallback={<VideoRailSkeleton />}>
-          <DashboardVideoSection />
-        </Suspense>
+        // Video là nội dung Evondev, ẩn cùng danh sách khóa
+        IS_CATALOG_ENABLED ? (
+          <Suspense fallback={<VideoRailSkeleton />}>
+            <DashboardVideoSection />
+          </Suspense>
+        ) : undefined
       }
     />
   );
