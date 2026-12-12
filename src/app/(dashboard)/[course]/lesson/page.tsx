@@ -1,6 +1,7 @@
 import { NotFoundState } from "@/shared/components/not-found";
 import { getUserById } from "@/lib/actions/user.action";
 import { fetchCourseBySlug } from "@/modules/course/actions";
+import { redirectIfCourseOnYoutube } from "@/modules/course/utils/course-youtube.utils";
 import { recordStudySession } from "@/modules/course/services/course-study.service";
 import { INTERVIEW_PATH } from "@/modules/interview/constants";
 import { hasPublishedInterviewQuestions } from "@/modules/interview/services/interview-availability.service";
@@ -32,6 +33,9 @@ export default async function LessonNewPage({
 }: LessonNewPageProps) {
   const lessonId = searchParams.id;
   const courseSlug = params.course;
+
+  // Khóa đã lên YouTube: mọi bài học đều đẩy sang playlist, kể cả người đã mua
+  redirectIfCourseOnYoutube(courseSlug);
 
   const { userId } = auth();
   // getLessonById tự cắt nội dung trả phí nếu chưa có quyền, nên chạy song song
