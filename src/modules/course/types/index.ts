@@ -427,3 +427,9 @@ export interface StudySessionModelProps extends Document {
   day: string;
   createdAt: Date;
 }
+
+export interface CourseYoutubePlaylist {
+  /** Slug của khóa trong DB, khớp `/course/<slug>` và `/<slug>/lesson` */
+  courseSlug: string;
+  playlistUrl: string;
+}
