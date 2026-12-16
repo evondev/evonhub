@@ -432,4 +432,8 @@ export interface CourseYoutubePlaylist {
   /** Slug của khóa trong DB, khớp `/course/<slug>` và `/<slug>/lesson` */
   courseSlug: string;
   playlistUrl: string;
+  title: string;
+  description: string;
+  /** Ảnh bìa video đầu playlist, ảnh 16:9 của i.ytimg.com */
+  thumbnailUrl: string;
 }

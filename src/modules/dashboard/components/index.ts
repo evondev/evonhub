@@ -5,3 +5,4 @@ export { LearnerErrorDashboard } from "./learner-error-dashboard";
 export { LearnerOverview } from "./learner-overview";
 export { OutsiderDashboard } from "./outsider-dashboard";
 export { OutsiderOverview } from "./outsider-overview";
+export { YoutubeCourseSection } from "./youtube-course-section";
