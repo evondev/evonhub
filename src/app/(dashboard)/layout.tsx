@@ -20,6 +20,7 @@ import {
   CHAT_PATH,
   IS_CATALOG_ENABLED,
   IS_CHAT_ENABLED,
+  IS_SUNSET_BANNER_ENABLED,
 } from "@/shared/constants/common.constants";
 import { UserStatus } from "@/shared/constants/user.constants";
 import { useLessonDetailsPath } from "@/shared/hooks/use-lesson-details-path";
@@ -80,7 +81,9 @@ export default function DashboardLayout({
           )}
         >
           {/* Báo Evonhub ngưng khóa Evondev. Trang học không hiện: đang học thì không chen chữ chạy */}
-          {!IS_CATALOG_ENABLED && !isLessonPage && <SunsetBanner />}
+          {IS_SUNSET_BANNER_ENABLED && !IS_CATALOG_ENABLED && !isLessonPage && (
+            <SunsetBanner />
+          )}
           {children}
           {/* Trang học bài thoát bằng logo trên header, không cần thanh dưới */}
           {!isLessonPage && (
