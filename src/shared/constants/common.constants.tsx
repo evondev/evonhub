@@ -40,9 +40,13 @@ export const IS_PAYMENT_ENABLED = false;
 // Evonhub ngừng phát triển: không giới thiệu khóa nào nữa. "/" chuyển sang
 // dashboard, ẩn danh sách khóa, video, trang chi tiết khóa với ai chưa có khóa,
 // bảng xếp hạng (cả trang nhà, panel "Tuần này"), Evon nói tiếng Anh; chặn đăng
-// ký khóa ở server, hiện banner thông báo. Người đã có khóa vẫn học bình thường.
+// ký khóa ở server. Người đã có khóa vẫn học bình thường.
 // Mở lại thì đổi thành true
 export const IS_CATALOG_ENABLED = false;
+
+// Banner chữ chạy báo Evonhub sắp ngưng khóa của Evondev, hiện đầu mọi trang
+// (trừ trang học) khi IS_CATALOG_ENABLED tắt. Đang tạm ẩn; hiện lại thì đổi thành true
+export const IS_SUNSET_BANNER_ENABLED = false;
 
 // Trang luyện nói tiếng Anh, mở ở tab mới từ sidebar
 export const SPEAK_NOW_URL = "https://speaknowenglish.org";
