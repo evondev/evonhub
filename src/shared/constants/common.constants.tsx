@@ -37,15 +37,21 @@ export const IS_CHAT_ENABLED = false;
 // Bật lại bán thì đổi thành true
 export const IS_PAYMENT_ENABLED = false;
 
-// Evonhub ngừng phát triển: không giới thiệu khóa nào nữa. "/" chuyển sang
-// dashboard, ẩn danh sách khóa, video, trang chi tiết khóa với ai chưa có khóa,
-// bảng xếp hạng (cả trang nhà, panel "Tuần này"), Evon nói tiếng Anh; chặn đăng
-// ký khóa ở server. Người đã có khóa vẫn học bình thường.
-// Mở lại thì đổi thành true
-export const IS_CATALOG_ENABLED = false;
+// Danh sách khóa (/explore), video (/videos, /video/*), trang chi tiết khóa cho
+// mọi người, đăng ký khóa miễn phí, phần giới thiệu khóa trên dashboard. Tắt thì
+// chỉ người đã có khóa mới thấy khóa của mình và server chặn đăng ký khóa mới
+export const IS_CATALOG_ENABLED = true;
+
+// Evonhub ngừng phát triển phần cộng đồng: ẩn bảng xếp hạng (cả trang nhà, panel
+// "Tuần này" trên dashboard) và Evon nói tiếng Anh. Mở lại thì đổi thành true
+export const IS_COMMUNITY_ENABLED = false;
+
+// Trang giới thiệu: tắt thì "/" chuyển sang dashboard và ẩn /101.
+// Mở lại landing thì đổi thành true
+export const IS_LANDING_ENABLED = false;
 
 // Banner chữ chạy báo Evonhub sắp ngưng khóa của Evondev, hiện đầu mọi trang
-// (trừ trang học) khi IS_CATALOG_ENABLED tắt. Đang tạm ẩn; hiện lại thì đổi thành true
+// (trừ trang học). Đang tạm ẩn; hiện lại thì đổi thành true
 export const IS_SUNSET_BANNER_ENABLED = false;
 
 // Trang luyện nói tiếng Anh, mở ở tab mới từ sidebar
@@ -89,7 +95,7 @@ const catalogMenuLinks: MenuLinkItemProps[] = [
   },
 ];
 
-// Xếp hạng và Evon nói tiếng Anh: ẩn khi Evonhub ngừng phát triển
+// Xếp hạng và Evon nói tiếng Anh: ẩn khi tắt phần cộng đồng
 const communityMenuLinks: MenuLinkItemProps[] = [
   {
     title: "Xếp hạng",
@@ -122,7 +128,7 @@ export const menuLinks: MenuLinkItemProps[] = [
     url: "/study",
   },
   ...(IS_CATALOG_ENABLED ? catalogMenuLinks : []),
-  ...(IS_CATALOG_ENABLED ? communityMenuLinks : []),
+  ...(IS_COMMUNITY_ENABLED ? communityMenuLinks : []),
   ...(IS_CHAT_ENABLED ? [chatMenuLink] : []),
   {
     title: "Học tiếng Anh",

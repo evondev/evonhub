@@ -1,7 +1,7 @@
 import { HousePage } from "@/modules/leaderboard/pages";
 import { getPublicProfile } from "@/modules/user/services/public-profile.service";
 import { notFound } from "next/navigation";
-import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
+import { IS_COMMUNITY_ENABLED } from "@/shared/constants/common.constants";
 
 interface HousePageRootProps {
   params: { username: string };
@@ -12,7 +12,7 @@ interface HousePageRootProps {
 // giờ. Tra user trước để không có thì trả 404 thật.
 export default async function HousePageRoot({ params, searchParams }: HousePageRootProps) {
   // Nhà theo bậc chỉ vào được từ bảng xếp hạng: ẩn cùng bảng
-  if (!IS_CATALOG_ENABLED) notFound();
+  if (!IS_COMMUNITY_ENABLED) notFound();
 
   const username = decodeURIComponent(params.username);
   const profile = await getPublicProfile(username);

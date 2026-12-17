@@ -1,11 +1,11 @@
 import { primaryButtonClassName } from "@/constants";
-import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
+import { IS_LANDING_ENABLED } from "@/shared/constants/common.constants";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const page = () => {
-  // Trang giới thiệu khóa Coaching 101: ẩn khi ngừng giới thiệu khóa
-  if (!IS_CATALOG_ENABLED) notFound();
+  // Trang giới thiệu khóa Coaching 101: ẩn cùng landing
+  if (!IS_LANDING_ENABLED) notFound();
 
   return (
     <div>

@@ -1,6 +1,6 @@
 import { EnglishTalkPage } from "@/modules/english-talk/pages";
 import { Metadata } from "next";
-import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
+import { IS_COMMUNITY_ENABLED } from "@/shared/constants/common.constants";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 // Ai cũng xem được, không cần đăng nhập
 export default function EnglishTalkRoute() {
-  // Evonhub ngừng phát triển: ẩn Evon nói tiếng Anh
-  if (!IS_CATALOG_ENABLED) notFound();
+  // Tắt phần cộng đồng: ẩn Evon nói tiếng Anh
+  if (!IS_COMMUNITY_ENABLED) notFound();
 
   return <EnglishTalkPage />;
 }
