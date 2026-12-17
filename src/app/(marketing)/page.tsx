@@ -1,7 +1,7 @@
 import { LandingPage } from "@/modules/landing/pages/landing-page";
 import {
   DASHBOARD_PATH,
-  IS_CATALOG_ENABLED,
+  IS_LANDING_ENABLED,
 } from "@/shared/constants/common.constants";
 import { redirect } from "next/navigation";
 
@@ -9,9 +9,9 @@ import { redirect } from "next/navigation";
 export const revalidate = 3600;
 
 export default function HomePage() {
-  // Ngừng giới thiệu khóa thì không còn landing: chuyển tạm (307) sang
+  // Tắt landing: chuyển tạm (307) sang
   // dashboard, trình duyệt không nhớ nên bật lại landing là chạy ngay
-  if (!IS_CATALOG_ENABLED) redirect(DASHBOARD_PATH);
+  if (!IS_LANDING_ENABLED) redirect(DASHBOARD_PATH);
 
   return <LandingPage />;
 }

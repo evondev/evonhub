@@ -6,7 +6,10 @@ import {
 } from "@/modules/leaderboard/components";
 import { isLeaderboardParticipant } from "@/modules/leaderboard/utils";
 import { fetchUserCoursesContinue } from "@/modules/user/actions";
-import { IS_CATALOG_ENABLED } from "@/shared/constants/common.constants";
+import {
+  IS_CATALOG_ENABLED,
+  IS_COMMUNITY_ENABLED,
+} from "@/shared/constants/common.constants";
 import { CourseStatus } from "@/shared/constants/course.constants";
 import { UserRole } from "@/shared/constants/user.constants";
 import { UserItemData } from "@/shared/types/user.types";
@@ -70,9 +73,9 @@ export async function LearnerOverview({ clerkUserId }: LearnerOverviewProps) {
 
   // Expert không được ghi phút học nên không có panel "Tuần này". Admin cũng
   // không được ghi phút nhưng vẫn thấy panel để xem UI như người học.
-  // Ngừng phát triển thì không còn bảng xếp hạng, panel cũng ẩn
+  // Tắt phần cộng đồng thì không còn bảng xếp hạng, panel cũng ẩn
   const canSeeLeaderboard =
-    IS_CATALOG_ENABLED &&
+    IS_COMMUNITY_ENABLED &&
     (isLeaderboardParticipant(user.role) || user.role === UserRole.Admin);
   const weekProgress = canSeeLeaderboard ? (
     <Suspense fallback={<WeekProgressSkeleton />}>

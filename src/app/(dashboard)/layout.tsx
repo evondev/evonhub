@@ -81,9 +81,7 @@ export default function DashboardLayout({
           )}
         >
           {/* Báo Evonhub ngưng khóa Evondev. Trang học không hiện: đang học thì không chen chữ chạy */}
-          {IS_SUNSET_BANNER_ENABLED && !IS_CATALOG_ENABLED && !isLessonPage && (
-            <SunsetBanner />
-          )}
+          {IS_SUNSET_BANNER_ENABLED && !isLessonPage && <SunsetBanner />}
           {children}
           {/* Trang học bài thoát bằng logo trên header, không cần thanh dưới */}
           {!isLessonPage && (
@@ -96,7 +94,7 @@ export default function DashboardLayout({
             <ChatHostBubble host={chatHost} />
           )}
           {/* Trang học không bật: đang xem video thì để trang khác mới giới thiệu.
-              Ngừng giới thiệu khóa thì video cũng ẩn, tắt luôn hộp, nhường chỗ cho banner */}
+              Tắt danh sách khóa thì video cũng ẩn, tắt luôn hộp */}
           <FeatureAnnouncementDialog
             isEnabled={IS_CATALOG_ENABLED && !isLessonPage}
           />
