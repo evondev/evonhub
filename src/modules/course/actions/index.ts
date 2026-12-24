@@ -43,7 +43,10 @@ import {
   toStatusCountMap,
 } from "@/shared/helpers";
 import { connectToDatabase } from "@/shared/libs";
-import { getYoutubeThumbnail } from "@/shared/utils/video-embed.utils";
+import {
+  getYoutubeThumbnail,
+  getYoutubeWatchUrl,
+} from "@/shared/utils/video-embed.utils";
 import {
   canAccessCourseContent,
   getCurrentAdmin,
@@ -930,6 +933,7 @@ export async function fetchVideos({
         ...video,
         image: video.image || getYoutubeThumbnail(iframe || ""),
         excerpt: toVideoExcerpt(desc || ""),
+        youtubeUrl: getYoutubeWatchUrl(iframe || ""),
       }),
     );
 

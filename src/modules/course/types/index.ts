@@ -358,6 +358,8 @@ export interface VideoListItem extends Pick<
   duration: number;
   /** Mô tả dạng chữ thường đã cắt ngắn, cho dạng danh sách; rỗng là chưa có mô tả */
   excerpt: string;
+  /** Link xem trên YouTube của bài; không có (hay rỗng) là bài không phải link YouTube */
+  youtubeUrl?: string;
 }
 
 /** Một dòng của truy vấn danh sách video, kèm link YouTube của bài để lấy thumbnail */

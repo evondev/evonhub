@@ -6,8 +6,9 @@ import { LATEST_VIDEO_LIMIT } from "../constants";
 import { SectionHeading } from "./section-heading";
 
 /**
- * Đầu dashboard: hai video mới nhất cho mọi người. Đọc lỗi hay chưa có video
- * thì bỏ hẳn khối, không để một ô báo lỗi đứng đầu trang
+ * Đầu dashboard: hai video mới nhất cho mọi người, bấm vào xem thẳng trên
+ * YouTube. Đọc lỗi hay chưa có video thì bỏ hẳn khối, không để một ô báo lỗi
+ * đứng đầu trang
  */
 export async function LatestVideoSection() {
   // Tắt danh sách khóa thì trang video cũng 404, không dẫn vào
@@ -36,6 +37,7 @@ export async function LatestVideoSection() {
               video={video}
               isPriority
               sizes="(min-width: 640px) 50vw, 100vw"
+              shouldOpenOnYoutube
             />
           </li>
         ))}

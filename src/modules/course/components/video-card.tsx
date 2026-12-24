@@ -12,7 +12,12 @@ interface VideoCardProps {
   isPriority?: boolean;
   /** Bề rộng ảnh theo lưới chứa thẻ; mặc định là lưới 2-3-4 cột */
   sizes?: string;
+  /** Bấm vào mở video trên YouTube ở tab mới; bài không có link YouTube thì vẫn xem trên Evonhub */
+  shouldOpenOnYoutube?: boolean;
 }
+
+const VIDEO_CARD_CLASS_NAME =
+  "group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface outline-none transition-colors hover:border-border-strong focus-visible:border-primary";
 
 /**
  * Ảnh bìa là thứ kéo người xem nên chiếm nửa trên thẻ ở mọi khổ. "Miễn phí" và
@@ -22,12 +27,11 @@ export function VideoCard({
   video,
   isPriority = false,
   sizes = "(min-width: 1600px) 25vw, (min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw",
+  shouldOpenOnYoutube = false,
 }: VideoCardProps) {
-  return (
-    <Link
-      href={buildVideoPublicHref(video.slug)}
-      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface outline-none transition-colors hover:border-border-strong focus-visible:border-primary"
-    >
+  const youtubeUrl = shouldOpenOnYoutube ? video.youtubeUrl : "";
+  const cardContent = (
+    <>
       <VideoCover
         video={video}
         isPriority={isPriority}
@@ -48,6 +52,29 @@ export function VideoCard({
           <CourseRating ratings={video.rating} shouldShowCount />
         </div>
       </div>
+    </>
+  );
+
+  if (youtubeUrl) {
+    return (
+      <a
+        href={youtubeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={VIDEO_CARD_CLASS_NAME}
+      >
+        {cardContent}
+        <span className="sr-only">(xem trên YouTube, mở tab mới)</span>
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={buildVideoPublicHref(video.slug)}
+      className={VIDEO_CARD_CLASS_NAME}
+    >
+      {cardContent}
     </Link>
   );
 }
