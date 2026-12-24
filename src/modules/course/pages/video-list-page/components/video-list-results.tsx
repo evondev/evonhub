@@ -52,6 +52,7 @@ export function VideoListResults({
               key={video._id}
               video={video}
               isPriority={index < VIDEO_LIST_PRIORITY_COUNT}
+              shouldOpenOnYoutube
             />
           ))}
         </div>

@@ -1,10 +1,9 @@
-import Link from "next/link";
 import { CoursePrice } from "./course-price";
 import { CourseRating } from "./course-rating";
 import type { VideoListItem } from "../types";
-import { buildVideoPublicHref } from "../utils/course-manage.utils";
 import { formatVideoMeta } from "../utils/video-list.utils";
 import { VideoCover } from "./video-cover";
+import { VideoLink } from "./video-link";
 
 interface VideoCardProps {
   video: VideoListItem;
@@ -29,14 +28,14 @@ export function VideoCard({
   sizes = "(min-width: 1600px) 25vw, (min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw",
   shouldOpenOnYoutube = false,
 }: VideoCardProps) {
-  const youtubeUrl = shouldOpenOnYoutube ? video.youtubeUrl : "";
-  const cardContent = (
-    <>
-      <VideoCover
-        video={video}
-        isPriority={isPriority}
-        sizes={sizes}
-      />
+  // Không mở YouTube thì bỏ link YouTube đi, VideoLink sẽ dẫn vào trang của Evonhub
+  const linkedVideo = shouldOpenOnYoutube
+    ? video
+    : { ...video, youtubeUrl: "" };
+
+  return (
+    <VideoLink video={linkedVideo} className={VIDEO_CARD_CLASS_NAME}>
+      <VideoCover video={video} isPriority={isPriority} sizes={sizes} />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:gap-2 sm:p-5">
         <h3 className="line-clamp-2 text-pretty text-base font-semibold text-foreground">
           {video.title}
@@ -52,29 +51,6 @@ export function VideoCard({
           <CourseRating ratings={video.rating} shouldShowCount />
         </div>
       </div>
-    </>
-  );
-
-  if (youtubeUrl) {
-    return (
-      <a
-        href={youtubeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={VIDEO_CARD_CLASS_NAME}
-      >
-        {cardContent}
-        <span className="sr-only">(xem trên YouTube, mở tab mới)</span>
-      </a>
-    );
-  }
-
-  return (
-    <Link
-      href={buildVideoPublicHref(video.slug)}
-      className={VIDEO_CARD_CLASS_NAME}
-    >
-      {cardContent}
-    </Link>
+    </VideoLink>
   );
 }
