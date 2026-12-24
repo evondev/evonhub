@@ -10,13 +10,19 @@ interface VideoCardProps {
   video: VideoListItem;
   /** Thẻ hàng đầu nằm ngay màn đầu: tải ảnh ngay, không đợi cuộn */
   isPriority?: boolean;
+  /** Bề rộng ảnh theo lưới chứa thẻ; mặc định là lưới 2-3-4 cột */
+  sizes?: string;
 }
 
 /**
  * Ảnh bìa là thứ kéo người xem nên chiếm nửa trên thẻ ở mọi khổ. "Miễn phí" và
  * thời lượng nằm ngay trên ảnh để lướt là thấy
  */
-export function VideoCard({ video, isPriority = false }: VideoCardProps) {
+export function VideoCard({
+  video,
+  isPriority = false,
+  sizes = "(min-width: 1600px) 25vw, (min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw",
+}: VideoCardProps) {
   return (
     <Link
       href={buildVideoPublicHref(video.slug)}
@@ -25,7 +31,7 @@ export function VideoCard({ video, isPriority = false }: VideoCardProps) {
       <VideoCover
         video={video}
         isPriority={isPriority}
-        sizes="(min-width: 1600px) 25vw, (min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+        sizes={sizes}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:gap-2 sm:p-5">
         <h3 className="line-clamp-2 text-pretty text-base font-semibold text-foreground">

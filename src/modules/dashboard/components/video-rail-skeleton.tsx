@@ -1,7 +1,7 @@
-import Skeleton from "@/shared/components/skeleton";
 import { VIDEO_RAIL_SKELETON_COUNT } from "../constants";
 import { getVideoRailItemClassName } from "../utils";
 import { SkeletonBar } from "./skeleton-bar";
+import { VideoCardSkeleton } from "./video-card-skeleton";
 
 /** Cùng khung với khối "Video ngắn": tiêu đề và một hàng thẻ video */
 export function VideoRailSkeleton() {
@@ -17,14 +17,7 @@ export function VideoRailSkeleton() {
       <ul className="-mx-4 flex gap-3 overflow-hidden px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 xl:grid-cols-3 2xl:grid-cols-4">
         {Array.from({ length: VIDEO_RAIL_SKELETON_COUNT }, (_, index) => (
           <li key={index} className={getVideoRailItemClassName(index)}>
-            <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface">
-              <Skeleton className="aspect-video w-full rounded-none" />
-              <div className="flex flex-col gap-2 p-4 sm:p-5">
-                <SkeletonBar className="h-4 w-11/12" />
-                <SkeletonBar className="h-4 w-2/3" />
-                <SkeletonBar className="mt-3 h-4 w-20" />
-              </div>
-            </div>
+            <VideoCardSkeleton />
           </li>
         ))}
       </ul>
