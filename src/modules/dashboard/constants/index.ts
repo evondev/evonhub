@@ -68,6 +68,10 @@ export const CATALOG_LIST_LIMIT = 4;
 // Khối "Video ngắn": điện thoại cuộn ngang đủ 6 thẻ, máy tính hiện 3 hay 4
 export const DASHBOARD_VIDEO_LIMIT = 6;
 
+// Khối "Video mới" ở đầu dashboard: hai video mới nhất, cùng lưới 2 cột với
+// khối khóa trên YouTube bên dưới
+export const LATEST_VIDEO_LIMIT = 2;
+
 export const VIDEO_RAIL_SUBTITLE =
   "Mỗi video một chủ đề, có video xem miễn phí";
 

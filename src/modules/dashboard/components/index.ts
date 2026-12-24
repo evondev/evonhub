@@ -1,5 +1,7 @@
 export { ClosedDashboard } from "./closed-dashboard";
 export { DashboardSkeleton } from "./dashboard-skeleton";
+export { LatestVideoSection } from "./latest-video-section";
+export { LatestVideoSkeleton } from "./latest-video-skeleton";
 export { LearnerDashboard } from "./learner-dashboard";
 export { LearnerErrorDashboard } from "./learner-error-dashboard";
 export { LearnerOverview } from "./learner-overview";
