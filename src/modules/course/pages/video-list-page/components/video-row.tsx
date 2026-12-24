@@ -1,7 +1,10 @@
-import Link from "next/link";
-import { CoursePrice, CourseRating, VideoCover } from "../../../components";
+import {
+  CoursePrice,
+  CourseRating,
+  VideoCover,
+  VideoLink,
+} from "../../../components";
 import type { VideoListItem } from "../../../types";
-import { buildVideoPublicHref } from "../../../utils/course-manage.utils";
 import { formatVideoMeta } from "../../../utils/video-list.utils";
 
 interface VideoRowProps {
@@ -13,12 +16,12 @@ interface VideoRowProps {
 /**
  * Một video một hàng: ảnh nhỏ bên trái, tên và mô tả hai dòng bên phải để chọn
  * theo nội dung. Điện thoại ẩn mô tả, một màn thấy được năm video. Mỗi hàng một
- * khung, rê vào viền đậm lên như thẻ ở dạng lưới
+ * khung, rê vào viền đậm lên như thẻ ở dạng lưới. Bấm vào xem thẳng trên YouTube
  */
 export function VideoRow({ video, isPriority = false }: VideoRowProps) {
   return (
-    <Link
-      href={buildVideoPublicHref(video.slug)}
+    <VideoLink
+      video={video}
       className="group flex gap-3 rounded-2xl border border-border bg-surface p-3 outline-none transition-colors hover:border-border-strong focus-visible:border-primary sm:gap-5 sm:p-4"
     >
       <VideoCover
@@ -44,6 +47,6 @@ export function VideoRow({ video, isPriority = false }: VideoRowProps) {
           <CourseRating ratings={video.rating} shouldShowCount />
         </div>
       </div>
-    </Link>
+    </VideoLink>
   );
 }
