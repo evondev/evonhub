@@ -19,11 +19,21 @@ interface FeedbackPromptProps {
 }
 
 /**
- * Nút "Góp ý" trên header kèm hộp khảo sát khoá học, tính năng mong muốn.
- * Chưa góp ý thì hộp tự bật khi vào web, gửi rồi chỉ mở lại bằng nút.
+ * Nút "Góp ý" trên header kèm hộp khảo sát đóng web. Chưa trả lời đợt này thì
+ * hộp tự bật khi vào web, gửi rồi chỉ mở lại bằng nút.
  */
 export function FeedbackPrompt({ className }: FeedbackPromptProps) {
   const { isOpen, setIsOpen, handleSubmitted } = useFeedbackPrompt();
+
+  // Mặc định Radix đưa focus vào thẻ chọn đầu tiên, thẻ hiện viền như đã được
+  // chọn sẵn. Đưa focus vào khung hộp: Tab vẫn đi tiếp vào form như thường
+  function handleOpenAutoFocus(event: Event) {
+    event.preventDefault();
+
+    if (event.currentTarget instanceof HTMLElement) {
+      event.currentTarget.focus();
+    }
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -32,7 +42,7 @@ export function FeedbackPrompt({ className }: FeedbackPromptProps) {
             át nút chính của trang */}
         <Button
           size="sm"
-          title="Góp ý khoá học, tính năng bạn mong muốn"
+          title="Trả lời nhanh vài câu hỏi về việc evonhub.dev đóng"
           className={cn(
             "shrink-0 border border-primary/20 bg-primary/10 font-semibold text-primary hover:bg-primary/15 max-sm:w-9 max-sm:px-0",
             className,
@@ -42,18 +52,20 @@ export function FeedbackPrompt({ className }: FeedbackPromptProps) {
           <span className="max-sm:sr-only">Góp ý</span>
         </Button>
       </DialogTrigger>
-      {/* Neo đỉnh, không căn giữa dọc. Có ô nhập nên bấm ra ngoài không đóng */}
+      {/* Neo đỉnh, không căn giữa dọc. Bấm ra ngoài không đóng, tránh mất câu
+          đã chọn */}
       <DialogContent
         onInteractOutside={(event) => event.preventDefault()}
-        className="top-16 w-[calc(100%-2rem)] translate-y-0 gap-0 rounded-2xl border-border bg-surface p-6 sm:top-[8vh] sm:rounded-2xl dark:border-border dark:bg-surface"
+        onOpenAutoFocus={handleOpenAutoFocus}
+        className="top-16 max-h-[calc(100dvh-5rem)] w-[calc(100%-2rem)] translate-y-0 overflow-y-auto focus:outline-none gap-0 rounded-2xl border-border bg-surface p-6 sm:top-[8vh] sm:max-h-[84vh] sm:rounded-2xl dark:border-border dark:bg-surface"
       >
         <DialogHeader className="pr-10 text-left">
           <DialogTitle className="text-lg font-semibold text-foreground">
-            Bạn mong EvonHub có gì tiếp theo?
+            evonhub.dev sắp đóng, bạn nghĩ sao?
           </DialogTitle>
           <DialogDescription className="mt-2 text-pretty text-sm/6 text-muted">
-            Chưa tới một phút thôi. Mình đọc hết từng góp ý để chọn khoá học và
-            tính năng làm tiếp.
+            Vài câu hỏi nhanh, trả lời câu nào cũng được. Mình đọc hết từng câu
+            trả lời để tính bước tiếp theo trên YouTube.
           </DialogDescription>
         </DialogHeader>
         <FeedbackForm

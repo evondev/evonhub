@@ -1,4 +1,4 @@
-import { FeedbackEnglishOption } from "../types";
+import { FeedbackChoiceOption } from "../types";
 
 /** Mỗi ô nhập tối đa bấy nhiêu ký tự, client lẫn server cùng chặn */
 export const FEEDBACK_TEXT_MAX_LENGTH = 1000;
@@ -15,10 +15,16 @@ export const FEEDBACK_SEARCH_USER_LIMIT = 200;
 export const FEEDBACK_SKELETON_ROW_COUNT = 5;
 
 /**
- * Tạm tắt tự bật hộp góp ý khi vào web (2026-11-26), nhường chỗ cho hộp giới
- * thiệu video mới. Nút "Góp ý" trên header vẫn mở được. Bật lại thì đổi thành true
+ * Tự bật hộp góp ý khi vào web (bật lại 2026-12-27 cho đợt khảo sát đóng web).
+ * Nút "Góp ý" trên header luôn mở được. Tắt thì đổi thành false
  */
-export const IS_FEEDBACK_AUTO_PROMPT_ENABLED = false;
+export const IS_FEEDBACK_AUTO_PROMPT_ENABLED = true;
+
+/**
+ * Ngày bắt đầu đợt khảo sát đang chạy. Chỉ góp ý gửi từ ngày này mới tính là
+ * "đã trả lời", người góp ý đợt trước vẫn được hỏi đợt mới. Đợt mới thì đổi ngày
+ */
+export const FEEDBACK_SURVEY_STARTED_AT = new Date("2026-12-27T00:00:00+07:00");
 
 /** Chờ trang hiện xong rồi mới bật hộp, không chặn ngay cú nhìn đầu */
 export const FEEDBACK_PROMPT_DELAY_MS = 1500;
@@ -34,7 +40,27 @@ export const FEEDBACK_MANAGE_DEFAULT_FILTERS = {
   page: 1,
 };
 
-export const feedbackEnglishOptions: FeedbackEnglishOption[] = [
+/** Đợt khảo sát cũ, giữ để trang admin đọc góp ý cũ */
+export const feedbackEnglishOptions: FeedbackChoiceOption[] = [
   { value: true, label: "Có, mình muốn", adminLabel: "Muốn cải thiện" },
   { value: false, label: "Chưa cần", adminLabel: "Chưa cần" },
+];
+
+export const keepsLearningOnYoutubeOptions: FeedbackChoiceOption[] = [
+  {
+    value: true,
+    label: "Có, mình vẫn học",
+    adminLabel: "Vẫn học trên YouTube",
+  },
+  { value: false, label: "Chắc là không", adminLabel: "Chắc là không" },
+];
+
+export const regretsClosingOptions: FeedbackChoiceOption[] = [
+  { value: true, label: "Có, tiếc lắm", adminLabel: "Tiếc" },
+  { value: false, label: "Không tiếc", adminLabel: "Không tiếc" },
+];
+
+export const wantsAiYoutubeOptions: FeedbackChoiceOption[] = [
+  { value: true, label: "Có, quan tâm", adminLabel: "Quan tâm" },
+  { value: false, label: "Chưa quan tâm", adminLabel: "Chưa quan tâm" },
 ];

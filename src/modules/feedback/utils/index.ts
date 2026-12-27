@@ -3,8 +3,11 @@ import { cn } from "@/shared/utils";
 import {
   FEEDBACK_PROMPT_SHOWN_STORAGE_KEY,
   feedbackEnglishOptions,
+  keepsLearningOnYoutubeOptions,
+  regretsClosingOptions,
+  wantsAiYoutubeOptions,
 } from "../constants";
-import { FeedbackItemData, FeedbackRow } from "../types";
+import { FeedbackChoiceOption, FeedbackItemData, FeedbackRow } from "../types";
 
 const DELETED_USER_LABEL = "Tài khoản đã xoá";
 
@@ -19,7 +22,23 @@ export function toFeedbackRow(feedback: FeedbackItemData): FeedbackRow {
     courseWish: feedback.courseWish || "",
     featureWish: feedback.featureWish || "",
     aiCourseOpinion: feedback.aiCourseOpinion || "",
-    englishAnswer: getFeedbackEnglishAdminLabel(feedback.wantsEnglish),
+    englishAnswer: getFeedbackChoiceAdminLabel(
+      feedbackEnglishOptions,
+      feedback.wantsEnglish,
+    ),
+    keepsLearningAnswer: getFeedbackChoiceAdminLabel(
+      keepsLearningOnYoutubeOptions,
+      feedback.keepsLearningOnYoutube,
+    ),
+    regretsClosingAnswer: getFeedbackChoiceAdminLabel(
+      regretsClosingOptions,
+      feedback.regretsClosing,
+    ),
+    aiYoutubeAnswer: getFeedbackChoiceAdminLabel(
+      wantsAiYoutubeOptions,
+      feedback.wantsAiYoutube,
+    ),
+    closingMessage: feedback.closingMessage || "",
     createdAt: feedback.createdAt,
   };
 }
@@ -41,13 +60,14 @@ export function markFeedbackPromptShown() {
   }
 }
 
-/** Câu trả lời tiếng Anh giao tiếp ra chữ cho admin; không trả lời thì rỗng */
-export function getFeedbackEnglishAdminLabel(wantsEnglish?: boolean): string {
-  if (typeof wantsEnglish !== "boolean") return "";
+/** Câu trả lời có/không ra chữ cho admin; không trả lời thì rỗng */
+export function getFeedbackChoiceAdminLabel(
+  options: FeedbackChoiceOption[],
+  answer?: boolean,
+): string {
+  if (typeof answer !== "boolean") return "";
 
-  const matchedOption = feedbackEnglishOptions.find(
-    (option) => option.value === wantsEnglish,
-  );
+  const matchedOption = options.find((option) => option.value === answer);
 
   return matchedOption?.adminLabel || "";
 }
@@ -55,7 +75,7 @@ export function getFeedbackEnglishAdminLabel(wantsEnglish?: boolean): string {
 /** Nút chọn dạng thẻ: đang chọn thì viền nhấn + ring mờ như ô nhập đang focus */
 export function getFeedbackOptionClassName(isSelected: boolean): string {
   return cn(
-    "flex h-10 cursor-pointer items-center justify-center rounded-xl border px-4 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/30",
+    "flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-medium md:h-10 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/30",
     isSelected && "border-primary bg-primary/10 text-primary",
     !isSelected && "border-border-strong text-foreground hover:bg-button-hover",
   );

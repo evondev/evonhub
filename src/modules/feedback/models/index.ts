@@ -23,6 +23,20 @@ const feedbackSchema = new Schema<FeedbackModelProps>({
   wantsEnglish: {
     type: Boolean,
   },
+  // Đợt khảo sát đóng web, cũng không default như trên
+  keepsLearningOnYoutube: {
+    type: Boolean,
+  },
+  regretsClosing: {
+    type: Boolean,
+  },
+  wantsAiYoutube: {
+    type: Boolean,
+  },
+  closingMessage: {
+    type: String,
+    default: "",
+  },
   createdAt: {
     type: Date,
     default: Date.now,
