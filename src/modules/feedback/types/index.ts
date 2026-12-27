@@ -10,17 +10,26 @@ export interface FeedbackModelProps extends Document {
   aiCourseOpinion: string;
   /** Muốn cải thiện tiếng Anh giao tiếp không; bỏ trống là không trả lời */
   wantsEnglish?: boolean;
+  /** Đợt khảo sát đóng web: vẫn học khoá của Evon trên YouTube không */
+  keepsLearningOnYoutube?: boolean;
+  /** Đợt khảo sát đóng web: có tiếc khi nền tảng đóng không */
+  regretsClosing?: boolean;
+  /** Đợt khảo sát đóng web: có quan tâm nội dung AI trên YouTube không */
+  wantsAiYoutube?: boolean;
+  /** Đợt khảo sát đóng web: lời nhắn gửi Evon */
+  closingMessage: string;
   createdAt: Date;
 }
 
+/** Đợt khảo sát đóng web: ba câu có/không (bỏ trống là không trả lời) và lời nhắn */
 export interface FeedbackFormValues {
-  courseWish: string;
-  featureWish: string;
-  aiCourseOpinion: string;
-  wantsEnglish?: boolean;
+  keepsLearningOnYoutube?: boolean;
+  regretsClosing?: boolean;
+  wantsAiYoutube?: boolean;
+  closingMessage: string;
 }
 
-export interface FeedbackEnglishOption {
+export interface FeedbackChoiceOption {
   value: boolean;
   /** Chữ trên nút chọn trong form */
   label: string;
@@ -56,6 +65,10 @@ export interface FeedbackItemData {
   featureWish: string;
   aiCourseOpinion?: string;
   wantsEnglish?: boolean;
+  keepsLearningOnYoutube?: boolean;
+  regretsClosing?: boolean;
+  wantsAiYoutube?: boolean;
+  closingMessage?: string;
   createdAt: string;
 }
 
@@ -79,6 +92,11 @@ export interface FeedbackRow {
   aiCourseOpinion: string;
   /** Câu trả lời tiếng Anh giao tiếp đã dịch ra chữ, rỗng khi không trả lời */
   englishAnswer: string;
+  /** Ba câu đợt đóng web đã dịch ra chữ, rỗng khi không trả lời */
+  keepsLearningAnswer: string;
+  regretsClosingAnswer: string;
+  aiYoutubeAnswer: string;
+  closingMessage: string;
   createdAt: string;
 }
 

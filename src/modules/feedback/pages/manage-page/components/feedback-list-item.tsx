@@ -11,7 +11,10 @@ interface FeedbackListItemProps {
   onDelete: (feedback: FeedbackRow) => void;
 }
 
-/** Ai gửi · bao lâu trước · khoá học, tiếng Anh, AI / vibe coding, tính năng */
+/**
+ * Ai gửi · bao lâu trước · ba câu và lời nhắn đợt đóng web, rồi các câu đợt cũ (khoá học,
+ * tiếng Anh, AI / vibe coding, tính năng)
+ */
 export function FeedbackListItem({
   feedback,
   onDelete,
@@ -62,6 +65,30 @@ export function FeedbackListItem({
           </Button>
         </div>
         <div className="mt-2 flex flex-col gap-3">
+          {feedback.keepsLearningAnswer && (
+            <FeedbackAnswer
+              label="Vẫn học khoá trên YouTube"
+              content={feedback.keepsLearningAnswer}
+            />
+          )}
+          {feedback.regretsClosingAnswer && (
+            <FeedbackAnswer
+              label="Tiếc khi nền tảng đóng"
+              content={feedback.regretsClosingAnswer}
+            />
+          )}
+          {feedback.aiYoutubeAnswer && (
+            <FeedbackAnswer
+              label="Nội dung AI trên YouTube"
+              content={feedback.aiYoutubeAnswer}
+            />
+          )}
+          {feedback.closingMessage && (
+            <FeedbackAnswer
+              label="Lời nhắn gửi Evon"
+              content={feedback.closingMessage}
+            />
+          )}
           {feedback.courseWish && (
             <FeedbackAnswer
               label="Khoá học muốn có"

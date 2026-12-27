@@ -8,4 +8,4 @@ export const FEATURE_ANNOUNCEMENT_ID = "2026-12-ai-code-video";
  * Bật tắt hộp thông báo. Tắt thì ai chưa xem vẫn giữ nguyên trạng thái, bật lại
  * là họ thấy hộp như cũ
  */
-export const IS_FEATURE_ANNOUNCEMENT_ENABLED = true;
+export const IS_FEATURE_ANNOUNCEMENT_ENABLED = false;

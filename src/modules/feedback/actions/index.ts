@@ -9,6 +9,7 @@ import { FilterQuery, isValidObjectId, Types } from "mongoose";
 import {
   FEEDBACK_DAILY_LIMIT,
   FEEDBACK_SEARCH_USER_LIMIT,
+  FEEDBACK_SURVEY_STARTED_AT,
   MAX_FEEDBACKS_PER_PAGE,
 } from "../constants";
 import FeedbackModel from "../models";
@@ -27,7 +28,7 @@ type FeedbackQuery = FilterQuery<FeedbackModelProps>;
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-/** User đang đăng nhập gửi góp ý: khoá học, tính năng muốn có */
+/** User đang đăng nhập trả lời khảo sát đóng web */
 export async function createFeedback(
   values: FeedbackFormValues,
 ): Promise<CreateFeedbackResult> {
@@ -63,10 +64,10 @@ export async function createFeedback(
 
     await FeedbackModel.create({
       user: currentUser._id,
-      courseWish: parsedValues.data.courseWish,
-      featureWish: parsedValues.data.featureWish,
-      aiCourseOpinion: parsedValues.data.aiCourseOpinion,
-      wantsEnglish: parsedValues.data.wantsEnglish,
+      keepsLearningOnYoutube: parsedValues.data.keepsLearningOnYoutube,
+      regretsClosing: parsedValues.data.regretsClosing,
+      wantsAiYoutube: parsedValues.data.wantsAiYoutube,
+      closingMessage: parsedValues.data.closingMessage,
     });
 
     return { isSuccess: true };
@@ -77,7 +78,10 @@ export async function createFeedback(
   }
 }
 
-/** User đang đăng nhập đã từng góp ý chưa. Lỗi thì undefined để không tự bật hộp */
+/**
+ * User đang đăng nhập đã trả lời đợt khảo sát đang chạy chưa (góp ý đợt trước
+ * không tính). Lỗi thì undefined để không tự bật hộp
+ */
 export async function fetchMyFeedbackStatus(): Promise<
   MyFeedbackStatus | undefined
 > {
@@ -88,7 +92,10 @@ export async function fetchMyFeedbackStatus(): Promise<
 
     await connectToDatabase();
 
-    const hasSubmitted = await FeedbackModel.exists({ user: currentUser._id });
+    const hasSubmitted = await FeedbackModel.exists({
+      user: currentUser._id,
+      createdAt: { $gte: FEEDBACK_SURVEY_STARTED_AT },
+    });
 
     return { hasSubmitted: Boolean(hasSubmitted) };
   } catch (error) {
@@ -96,7 +103,7 @@ export async function fetchMyFeedbackStatus(): Promise<
   }
 }
 
-/** Từ khoá khớp nội dung góp ý, hoặc tên, username, email người gửi */
+/** Từ khoá khớp nội dung góp ý (cả lời nhắn), hoặc tên, username, email người gửi */
 async function buildFeedbackSearchQuery(
   search: unknown,
 ): Promise<FeedbackQuery> {
@@ -121,6 +128,7 @@ async function buildFeedbackSearchQuery(
       { courseWish: keywordRegex },
       { featureWish: keywordRegex },
       { aiCourseOpinion: keywordRegex },
+      { closingMessage: keywordRegex },
       { user: { $in: matchedUsers.map((user) => user._id) } },
     ],
   };
@@ -149,7 +157,7 @@ export async function fetchFeedbacks({
     const [feedbacks, total] = await Promise.all([
       FeedbackModel.find(query)
         .select(
-          "user courseWish featureWish aiCourseOpinion wantsEnglish createdAt",
+          "user courseWish featureWish aiCourseOpinion wantsEnglish keepsLearningOnYoutube regretsClosing wantsAiYoutube closingMessage createdAt",
         )
         .sort({ createdAt: -1 })
         .skip((safePage - 1) * safeLimit)

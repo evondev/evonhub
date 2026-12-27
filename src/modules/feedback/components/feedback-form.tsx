@@ -9,40 +9,40 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { createFeedback } from "../actions";
-import { FEEDBACK_TEXT_MAX_LENGTH } from "../constants";
+import {
+  FEEDBACK_TEXT_MAX_LENGTH,
+  keepsLearningOnYoutubeOptions,
+  regretsClosingOptions,
+  wantsAiYoutubeOptions,
+} from "../constants";
 import { feedbackFormSchema } from "../schemas";
 import { FeedbackFormValues } from "../types";
-import { FeedbackEnglishField } from "./feedback-english-field";
+import { FeedbackChoiceField } from "./feedback-choice-field";
 
 interface FeedbackFormProps {
   onSubmitted: () => void;
   onCancel: () => void;
 }
 
-const inputClassName =
-  "mt-2 border-border-strong bg-surface px-3 text-base font-normal text-foreground placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/15 md:text-sm";
-
-const labelClassName = "text-sm font-medium text-foreground";
-
 /**
- * Khoá học muốn học, tiếng Anh giao tiếp, ý kiến về khoá AI / vibe coding, tính
- * năng muốn có. Trả lời một câu là gửi được
+ * Khảo sát đóng web: vẫn học trên YouTube không, có tiếc không, có quan tâm nội
+ * dung AI không, kèm lời nhắn gửi Evon. Trả lời một câu là gửi được
  */
 export function FeedbackForm({ onSubmitted, onCancel }: FeedbackFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<FeedbackFormValues>({
     resolver: zodResolver(feedbackFormSchema),
     defaultValues: {
-      courseWish: "",
-      featureWish: "",
-      aiCourseOpinion: "",
-      wantsEnglish: undefined,
+      keepsLearningOnYoutube: undefined,
+      regretsClosing: undefined,
+      wantsAiYoutube: undefined,
+      closingMessage: "",
     },
   });
 
@@ -57,7 +57,7 @@ export function FeedbackForm({ onSubmitted, onCancel }: FeedbackFormProps) {
         return;
       }
 
-      toast.success("Cảm ơn bạn đã góp ý!");
+      toast.success("Cảm ơn bạn đã trả lời!");
       onSubmitted();
     } finally {
       setIsSubmitting(false);
@@ -68,25 +68,20 @@ export function FeedbackForm({ onSubmitted, onCancel }: FeedbackFormProps) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        autoComplete="off"
-        className="mt-6 flex flex-col gap-5"
+        className="mt-6 flex flex-col gap-6"
       >
         <FormField
           control={form.control}
-          name="courseWish"
+          name="keepsLearningOnYoutube"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel className={labelClassName}>
-                Bạn muốn học khoá gì tiếp theo?
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  maxLength={FEEDBACK_TEXT_MAX_LENGTH}
-                  placeholder="Ví dụ: NestJS, Docker, làm dự án với AI…"
-                  className={inputClassName}
-                />
-              </FormControl>
+            <FormItem className="flex flex-col gap-2 space-y-0">
+              <FeedbackChoiceField
+                name="keepsLearningOnYoutube"
+                question="evonhub.dev đóng và dời khóa học qua YouTube, bạn vẫn sẽ ủng hộ và học khóa của mình chứ?"
+                options={keepsLearningOnYoutubeOptions}
+                value={field.value}
+                onChange={field.onChange}
+              />
               <FormMessage />
             </FormItem>
           )}
@@ -94,9 +89,12 @@ export function FeedbackForm({ onSubmitted, onCancel }: FeedbackFormProps) {
 
         <FormField
           control={form.control}
-          name="wantsEnglish"
+          name="regretsClosing"
           render={({ field }) => (
-            <FeedbackEnglishField
+            <FeedbackChoiceField
+              name="regretsClosing"
+              question="Bạn có tiếc nuối khi nền tảng này đóng không?"
+              options={regretsClosingOptions}
               value={field.value}
               onChange={field.onChange}
             />
@@ -105,39 +103,34 @@ export function FeedbackForm({ onSubmitted, onCancel }: FeedbackFormProps) {
 
         <FormField
           control={form.control}
-          name="aiCourseOpinion"
+          name="wantsAiYoutube"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel className={labelClassName}>
-                Bạn nghĩ sao về các khoá học AI / vibe coding?
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  maxLength={FEEDBACK_TEXT_MAX_LENGTH}
-                  placeholder="Ví dụ: rất muốn học, chưa thấy cần, muốn dùng AI code nhanh hơn…"
-                  className={inputClassName}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+            <FeedbackChoiceField
+              name="wantsAiYoutube"
+              question="Mình sẽ làm nội dung về AI trên YouTube, bạn có quan tâm không?"
+              options={wantsAiYoutubeOptions}
+              value={field.value}
+              onChange={field.onChange}
+            />
           )}
         />
 
+        {/* Câu tự gõ tách khỏi ba câu bấm chọn bằng một đường kẻ */}
         <FormField
           control={form.control}
-          name="featureWish"
+          name="closingMessage"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel className={labelClassName}>
-                Bạn muốn EvonHub có thêm tính năng gì?
+            <FormItem className="flex flex-col gap-2 space-y-0 border-t border-border pt-6">
+              <FormLabel className="text-sm font-medium text-foreground">
+                Bạn có muốn nhắn nhủ gì cho mình không?
               </FormLabel>
               <FormControl>
-                <Input
+                <Textarea
                   {...field}
+                  rows={3}
                   maxLength={FEEDBACK_TEXT_MAX_LENGTH}
-                  placeholder="Ví dụ: ghi chú trong bài học, bài tập cuối chương…"
-                  className={inputClassName}
+                  placeholder="Viết gì cũng được, mình đọc hết…"
+                  className="block min-h-24 resize-y border-border-strong bg-surface px-3 py-2.5 text-base font-normal !leading-6 text-foreground placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/15 md:text-sm"
                 />
               </FormControl>
               <FormMessage />
@@ -160,7 +153,7 @@ export function FeedbackForm({ onSubmitted, onCancel }: FeedbackFormProps) {
             isLoading={isSubmitting}
             className="h-11 md:h-10"
           >
-            Gửi góp ý
+            Gửi
           </Button>
         </div>
       </form>

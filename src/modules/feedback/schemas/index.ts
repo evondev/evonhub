@@ -1,28 +1,27 @@
 import { z } from "zod";
 import { FEEDBACK_TEXT_MAX_LENGTH } from "../constants";
 
-const feedbackTextSchema = z
-  .string()
-  .trim()
-  .max(FEEDBACK_TEXT_MAX_LENGTH, {
-    message: `Tối đa ${FEEDBACK_TEXT_MAX_LENGTH} ký tự`,
-  });
-
-// Chỉ cần trả lời một trong bốn câu. Lỗi gắn vào ô khoá học, câu đứng đầu form
+// Chỉ cần trả lời một trong bốn câu. Lỗi gắn vào câu đứng đầu form
 export const feedbackFormSchema = z
   .object({
-    courseWish: feedbackTextSchema,
-    featureWish: feedbackTextSchema,
-    aiCourseOpinion: feedbackTextSchema,
-    wantsEnglish: z.boolean().optional(),
+    keepsLearningOnYoutube: z.boolean().optional(),
+    regretsClosing: z.boolean().optional(),
+    wantsAiYoutube: z.boolean().optional(),
+    closingMessage: z
+      .string()
+      .trim()
+      .max(FEEDBACK_TEXT_MAX_LENGTH, {
+        message: `Tối đa ${FEEDBACK_TEXT_MAX_LENGTH} ký tự`,
+      }),
   })
   .refine(
     (values) =>
-      Boolean(
-        values.courseWish || values.featureWish || values.aiCourseOpinion,
-      ) || typeof values.wantsEnglish === "boolean",
+      typeof values.keepsLearningOnYoutube === "boolean" ||
+      typeof values.regretsClosing === "boolean" ||
+      typeof values.wantsAiYoutube === "boolean" ||
+      Boolean(values.closingMessage),
     {
       message: "Hãy trả lời ít nhất một câu nhé",
-      path: ["courseWish"],
+      path: ["keepsLearningOnYoutube"],
     },
   );
