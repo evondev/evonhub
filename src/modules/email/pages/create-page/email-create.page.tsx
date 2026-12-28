@@ -22,12 +22,18 @@ import { sendEmailSchema } from "../../schemas";
 import { userMutationSendEmails } from "../../services/data/mutation-send-emails.data";
 import { SendEmailFormValues } from "../../types";
 
-export interface EmailCreatePageProps {}
+export interface EmailCreatePageProps {
+  /** Email người nhận điền sẵn, ví dụ bấm "Gửi email" từ trang góp ý */
+  defaultRecipient?: string;
+}
 
-export function EmailCreatePage(_props: EmailCreatePageProps) {
+export function EmailCreatePage({
+  defaultRecipient = "",
+}: EmailCreatePageProps) {
   const form = useForm<SendEmailFormValues>({
     resolver: zodResolver(sendEmailSchema),
     defaultValues: {
+      recipient: defaultRecipient,
       title: "",
       content: "",
     },
@@ -60,15 +66,21 @@ export function EmailCreatePage(_props: EmailCreatePageProps) {
 
   async function onSubmit(values: SendEmailFormValues) {
     try {
-      if (!isTestMode) {
-        toast.error("Hiện tại chỉ hỗ trợ gửi test");
+      // Gửi test thắng người nhận: xem thử thư trước khi gửi thật
+      if (isTestMode) {
+        await handleSendEmails({
+          to: [`${process.env.NEXT_PUBLIC_TEST_EMAIL}`],
+          values,
+        });
         return;
       }
 
-      await handleSendEmails({
-        to: [`${process.env.NEXT_PUBLIC_TEST_EMAIL}`],
-        values,
-      });
+      if (!values.recipient) {
+        toast.error("Nhập email người nhận, hoặc bật gửi test");
+        return;
+      }
+
+      await handleSendEmails({ to: [values.recipient], values });
     } catch (error) {
       console.error(error);
     }
@@ -84,6 +96,23 @@ export function EmailCreatePage(_props: EmailCreatePageProps) {
         >
           <Heading>Gửi emails</Heading>
           <div className="flex flex-col gap-5">
+            <FormField
+              control={form.control}
+              name="recipient"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Gửi đến</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="email"
+                      placeholder="email@vidu.com"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="title"
@@ -120,7 +149,7 @@ export function EmailCreatePage(_props: EmailCreatePageProps) {
               )}
             />
             <FormItem className="flex items-center gap-2">
-              <FormLabel>Gửi test</FormLabel>
+              <FormLabel>Gửi test (chỉ gửi vào email test)</FormLabel>
               <Switch
                 className="!mt-0"
                 checked={isTestMode}
