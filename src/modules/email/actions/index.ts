@@ -18,17 +18,27 @@ import {
   HandleSendEmailsProps,
 } from "../types";
 
+/**
+ * Gửi cùng địa chỉ với email giao dịch (RESEND_FROM, domain đã xác minh trên
+ * Resend). EMAIL_FROM (mail.evonhub.dev) chưa xác minh nên Resend từ chối.
+ * Người nhận trả lời thì thư về REPLY_TO_EMAIL
+ */
 async function sendEmailBatch(
   emails: string[],
   title: string,
   content: string
 ) {
+  const from = process.env.RESEND_FROM;
+
+  if (!from) throw new Error("Thiếu RESEND_FROM, không gửi được email");
+
   const { error } = await resendClient.batch.send(
     emails.map((email) => ({
-      from: `${process.env.EMAIL_FROM}`,
+      from,
       to: [email],
       subject: title,
       html: content,
+      replyTo: process.env.REPLY_TO_EMAIL,
     }))
   );
 
