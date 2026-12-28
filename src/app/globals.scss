@@ -112,6 +112,16 @@
     background-color: rgb(7 6 13);
     color-scheme: dark;
   }
+  // Trang chia sẻ prompt không có header hay thanh dưới của app: bỏ hai phần
+  // đệm của wrapper, nền kem phủ cả lúc kéo quá đầu hay cuối trang
+  html:has([data-resource-page]) .wrapper {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  html:has([data-resource-page]) body {
+    background-color: #faf5f0;
+    color-scheme: light;
+  }
   // Đã giữ chỗ bằng scrollbar-gutter thì bỏ phần bù margin-right của
   // react-remove-scroll, không thì trang bị đẩy sang trái gấp đôi
   html body[data-scroll-locked] {
