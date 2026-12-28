@@ -87,6 +87,8 @@ export interface FeedbackRow {
   userName: string;
   userAvatar?: string;
   userProfileHref: string;
+  /** Link trang soạn email điền sẵn email người gửi; rỗng khi không có email */
+  emailComposeHref: string;
   courseWish: string;
   featureWish: string;
   aiCourseOpinion: string;

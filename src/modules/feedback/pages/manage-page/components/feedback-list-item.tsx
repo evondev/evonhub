@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/shared/components/common";
 import { formatFullDateTime, timeAgo } from "@/shared/utils";
-import { Trash2 } from "lucide-react";
+import { Mail, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { FeedbackRow } from "../../../types";
 import { FeedbackAnswer } from "./feedback-answer";
@@ -53,6 +53,22 @@ export function FeedbackListItem({
           >
             {timeAgo(feedback.createdAt)}
           </time>
+          {feedback.emailComposeHref && (
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="-my-2 size-8 shrink-0 rounded-lg hover:text-primary"
+            >
+              <Link
+                href={feedback.emailComposeHref}
+                aria-label={`Gửi email cho ${feedback.userName}`}
+                title="Gửi email cho người này"
+              >
+                <Mail className="size-4" />
+              </Link>
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="icon"

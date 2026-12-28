@@ -1,4 +1,7 @@
-import { buildPublicProfilePath } from "@/shared/helpers";
+import {
+  buildEmailComposePath,
+  buildPublicProfilePath,
+} from "@/shared/helpers";
 import { cn } from "@/shared/utils";
 import {
   FEEDBACK_PROMPT_SHOWN_STORAGE_KEY,
@@ -18,6 +21,9 @@ export function toFeedbackRow(feedback: FeedbackItemData): FeedbackRow {
     userAvatar: feedback.user?.avatar,
     userProfileHref: feedback.user?.username
       ? buildPublicProfilePath(encodeURIComponent(feedback.user.username))
+      : "",
+    emailComposeHref: feedback.user?.email
+      ? buildEmailComposePath(feedback.user.email)
       : "",
     courseWish: feedback.courseWish || "",
     featureWish: feedback.featureWish || "",
