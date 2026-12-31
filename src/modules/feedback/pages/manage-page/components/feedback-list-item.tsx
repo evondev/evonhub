@@ -12,8 +12,8 @@ interface FeedbackListItemProps {
 }
 
 /**
- * Ai gửi · bao lâu trước · ba câu và lời nhắn đợt đóng web, rồi các câu đợt cũ (khoá học,
- * tiếng Anh, AI / vibe coding, tính năng)
+ * Ai gửi · bao lâu trước · muốn học gì trên YouTube, rồi các câu đợt cũ (đóng web,
+ * khoá học, tiếng Anh, AI / vibe coding, tính năng)
  */
 export function FeedbackListItem({
   feedback,
@@ -81,6 +81,12 @@ export function FeedbackListItem({
           </Button>
         </div>
         <div className="mt-2 flex flex-col gap-3">
+          {feedback.youtubeWish && (
+            <FeedbackAnswer
+              label="Muốn học gì trên YouTube"
+              content={feedback.youtubeWish}
+            />
+          )}
           {feedback.keepsLearningAnswer && (
             <FeedbackAnswer
               label="Vẫn học khoá trên YouTube"

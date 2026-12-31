@@ -18,15 +18,14 @@ export interface FeedbackModelProps extends Document {
   wantsAiYoutube?: boolean;
   /** Đợt khảo sát đóng web: lời nhắn gửi Evon */
   closingMessage: string;
+  /** Đợt hỏi nội dung YouTube: muốn học gì, góp ý gì cho kênh */
+  youtubeWish: string;
   createdAt: Date;
 }
 
-/** Đợt khảo sát đóng web: ba câu có/không (bỏ trống là không trả lời) và lời nhắn */
+/** Đợt hỏi nội dung YouTube: một ô tự gõ */
 export interface FeedbackFormValues {
-  keepsLearningOnYoutube?: boolean;
-  regretsClosing?: boolean;
-  wantsAiYoutube?: boolean;
-  closingMessage: string;
+  youtubeWish: string;
 }
 
 export interface FeedbackChoiceOption {
@@ -69,6 +68,7 @@ export interface FeedbackItemData {
   regretsClosing?: boolean;
   wantsAiYoutube?: boolean;
   closingMessage?: string;
+  youtubeWish?: string;
   createdAt: string;
 }
 
@@ -99,6 +99,7 @@ export interface FeedbackRow {
   regretsClosingAnswer: string;
   aiYoutubeAnswer: string;
   closingMessage: string;
+  youtubeWish: string;
   createdAt: string;
 }
 

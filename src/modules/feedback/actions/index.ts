@@ -28,7 +28,7 @@ type FeedbackQuery = FilterQuery<FeedbackModelProps>;
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-/** User đang đăng nhập trả lời khảo sát đóng web */
+/** User đang đăng nhập gửi góp ý nội dung YouTube */
 export async function createFeedback(
   values: FeedbackFormValues,
 ): Promise<CreateFeedbackResult> {
@@ -64,10 +64,7 @@ export async function createFeedback(
 
     await FeedbackModel.create({
       user: currentUser._id,
-      keepsLearningOnYoutube: parsedValues.data.keepsLearningOnYoutube,
-      regretsClosing: parsedValues.data.regretsClosing,
-      wantsAiYoutube: parsedValues.data.wantsAiYoutube,
-      closingMessage: parsedValues.data.closingMessage,
+      youtubeWish: parsedValues.data.youtubeWish,
     });
 
     return { isSuccess: true };
@@ -129,6 +126,7 @@ async function buildFeedbackSearchQuery(
       { featureWish: keywordRegex },
       { aiCourseOpinion: keywordRegex },
       { closingMessage: keywordRegex },
+      { youtubeWish: keywordRegex },
       { user: { $in: matchedUsers.map((user) => user._id) } },
     ],
   };
@@ -157,7 +155,7 @@ export async function fetchFeedbacks({
     const [feedbacks, total] = await Promise.all([
       FeedbackModel.find(query)
         .select(
-          "user courseWish featureWish aiCourseOpinion wantsEnglish keepsLearningOnYoutube regretsClosing wantsAiYoutube closingMessage createdAt",
+          "user courseWish featureWish aiCourseOpinion wantsEnglish keepsLearningOnYoutube regretsClosing wantsAiYoutube closingMessage youtubeWish createdAt",
         )
         .sort({ createdAt: -1 })
         .skip((safePage - 1) * safeLimit)

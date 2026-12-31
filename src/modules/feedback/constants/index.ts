@@ -15,7 +15,7 @@ export const FEEDBACK_SEARCH_USER_LIMIT = 200;
 export const FEEDBACK_SKELETON_ROW_COUNT = 5;
 
 /**
- * Tự bật hộp góp ý khi vào web (bật lại 2026-12-27 cho đợt khảo sát đóng web).
+ * Tự bật hộp góp ý khi vào web (đợt hỏi nội dung YouTube từ 2026-12-31).
  * Nút "Góp ý" trên header luôn mở được. Tắt thì đổi thành false
  */
 export const IS_FEEDBACK_AUTO_PROMPT_ENABLED = true;
@@ -24,7 +24,7 @@ export const IS_FEEDBACK_AUTO_PROMPT_ENABLED = true;
  * Ngày bắt đầu đợt khảo sát đang chạy. Chỉ góp ý gửi từ ngày này mới tính là
  * "đã trả lời", người góp ý đợt trước vẫn được hỏi đợt mới. Đợt mới thì đổi ngày
  */
-export const FEEDBACK_SURVEY_STARTED_AT = new Date("2026-12-27T00:00:00+07:00");
+export const FEEDBACK_SURVEY_STARTED_AT = new Date("2026-12-31T00:00:00+07:00");
 
 /** Chờ trang hiện xong rồi mới bật hộp, không chặn ngay cú nhìn đầu */
 export const FEEDBACK_PROMPT_DELAY_MS = 1500;
@@ -40,7 +40,7 @@ export const FEEDBACK_MANAGE_DEFAULT_FILTERS = {
   page: 1,
 };
 
-/** Đợt khảo sát cũ, giữ để trang admin đọc góp ý cũ */
+/** Các đợt khảo sát cũ, giữ để trang admin đọc góp ý cũ */
 export const feedbackEnglishOptions: FeedbackChoiceOption[] = [
   { value: true, label: "Có, mình muốn", adminLabel: "Muốn cải thiện" },
   { value: false, label: "Chưa cần", adminLabel: "Chưa cần" },

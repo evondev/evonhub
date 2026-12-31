@@ -37,6 +37,10 @@ const feedbackSchema = new Schema<FeedbackModelProps>({
     type: String,
     default: "",
   },
+  youtubeWish: {
+    type: String,
+    default: "",
+  },
   createdAt: {
     type: Date,
     default: Date.now,

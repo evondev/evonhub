@@ -19,14 +19,14 @@ interface FeedbackPromptProps {
 }
 
 /**
- * Nút "Góp ý" trên header kèm hộp khảo sát đóng web. Chưa trả lời đợt này thì
+ * Nút "Góp ý" trên header kèm hộp hỏi muốn học gì trên YouTube. Chưa trả lời đợt này thì
  * hộp tự bật khi vào web, gửi rồi chỉ mở lại bằng nút.
  */
 export function FeedbackPrompt({ className }: FeedbackPromptProps) {
   const { isOpen, setIsOpen, handleSubmitted } = useFeedbackPrompt();
 
-  // Mặc định Radix đưa focus vào thẻ chọn đầu tiên, thẻ hiện viền như đã được
-  // chọn sẵn. Đưa focus vào khung hộp: Tab vẫn đi tiếp vào form như thường
+  // Mặc định Radix đưa focus vào ô nhập, trên điện thoại bàn phím bật lên che
+  // mất câu hỏi. Đưa focus vào khung hộp: Tab vẫn đi tiếp vào form như thường
   function handleOpenAutoFocus(event: Event) {
     event.preventDefault();
 
@@ -42,7 +42,7 @@ export function FeedbackPrompt({ className }: FeedbackPromptProps) {
             át nút chính của trang */}
         <Button
           size="sm"
-          title="Trả lời nhanh vài câu hỏi về việc evonhub.dev đóng"
+          title="Bạn muốn học gì trên kênh YouTube của mình?"
           className={cn(
             "shrink-0 border border-primary/20 bg-primary/10 font-semibold text-primary hover:bg-primary/15 max-sm:w-9 max-sm:px-0",
             className,
@@ -52,8 +52,8 @@ export function FeedbackPrompt({ className }: FeedbackPromptProps) {
           <span className="max-sm:sr-only">Góp ý</span>
         </Button>
       </DialogTrigger>
-      {/* Neo đỉnh, không căn giữa dọc. Bấm ra ngoài không đóng, tránh mất câu
-          đã chọn */}
+      {/* Neo đỉnh, không căn giữa dọc. Bấm ra ngoài không đóng, tránh mất chữ
+          đang gõ */}
       <DialogContent
         onInteractOutside={(event) => event.preventDefault()}
         onOpenAutoFocus={handleOpenAutoFocus}
@@ -61,11 +61,11 @@ export function FeedbackPrompt({ className }: FeedbackPromptProps) {
       >
         <DialogHeader className="pr-10 text-left">
           <DialogTitle className="text-lg font-semibold text-foreground">
-            evonhub.dev sắp đóng, bạn nghĩ sao?
+            Bạn muốn học gì trên YouTube?
           </DialogTitle>
           <DialogDescription className="mt-2 text-pretty text-sm/6 text-muted">
-            Vài câu hỏi nhanh, trả lời câu nào cũng được. Mình đọc hết từng câu
-            trả lời để tính bước tiếp theo trên YouTube.
+            Mình đang xây dựng lại nội dung trên kênh YouTube. Bạn muốn học chủ
+            đề gì, hay có góp ý gì cho kênh, cứ viết cho mình nhé. Mình đọc hết.
           </DialogDescription>
         </DialogHeader>
         <FeedbackForm

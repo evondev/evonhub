@@ -2,7 +2,6 @@ import {
   buildEmailComposePath,
   buildPublicProfilePath,
 } from "@/shared/helpers";
-import { cn } from "@/shared/utils";
 import {
   FEEDBACK_PROMPT_SHOWN_STORAGE_KEY,
   feedbackEnglishOptions,
@@ -45,6 +44,7 @@ export function toFeedbackRow(feedback: FeedbackItemData): FeedbackRow {
       feedback.wantsAiYoutube,
     ),
     closingMessage: feedback.closingMessage || "",
+    youtubeWish: feedback.youtubeWish || "",
     createdAt: feedback.createdAt,
   };
 }
@@ -76,13 +76,4 @@ export function getFeedbackChoiceAdminLabel(
   const matchedOption = options.find((option) => option.value === answer);
 
   return matchedOption?.adminLabel || "";
-}
-
-/** Nút chọn dạng thẻ: đang chọn thì viền nhấn + ring mờ như ô nhập đang focus */
-export function getFeedbackOptionClassName(isSelected: boolean): string {
-  return cn(
-    "flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-medium md:h-10 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/30",
-    isSelected && "border-primary bg-primary/10 text-primary",
-    !isSelected && "border-border-strong text-foreground hover:bg-button-hover",
-  );
 }
