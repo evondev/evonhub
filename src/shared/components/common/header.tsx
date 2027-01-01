@@ -5,6 +5,7 @@ import { FeedbackPrompt } from "@/modules/feedback/components";
 import { ProductLogo } from "@/shared/components/product-logo";
 import {
   DASHBOARD_PATH,
+  IS_FEEDBACK_ENABLED,
   IS_PAYMENT_ENABLED,
   menuLinks,
 } from "@/shared/constants/common.constants";
@@ -91,7 +92,9 @@ export const Header = () => {
           )}
           {/* Từ lg nằm ngay sau nút thu gọn sidebar; dưới lg không có nút đó nên
               đứng sau logo */}
-          {isSignedInUser && <FeedbackPrompt className="max-lg:order-last" />}
+          {isSignedInUser && IS_FEEDBACK_ENABLED && (
+            <FeedbackPrompt className="max-lg:order-last" />
+          )}
           <Link
             href={DASHBOARD_PATH}
             scroll={false}

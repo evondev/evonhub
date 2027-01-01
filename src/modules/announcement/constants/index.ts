@@ -1,9 +1,3 @@
-/**
- * Slug của video đang giới thiệu trong hộp thông báo. Đổi video thì đổi luôn
- * `FEATURE_ANNOUNCEMENT_ID` để người đã xem đợt trước thấy hộp thêm một lần
- */
-export const ANNOUNCED_VIDEO_SLUG = "co-ai-roi-co-can-hoc-code";
-
 /** Chờ trang hiện xong rồi mới bật hộp, không chặn ngay cú nhìn đầu */
 export const FEATURE_ANNOUNCEMENT_DELAY_MS = 800;
 
@@ -17,6 +11,12 @@ export const SUNSET_BANNER_MESSAGE =
 
 /**
  * Số lần lặp chữ trong mỗi nửa dải: một nửa phải dài hơn bề ngang màn hình rộng
- * nhất, không thì giữa hai vòng chạy bị hở
+ * nhất, không thì giữa hai vòng chạy bị hở. Chữ càng ngắn càng phải lặp nhiều
  */
 export const SUNSET_BANNER_REPEAT_COUNT = 2;
+
+/** Chữ chạy đầu dashboard dịp năm mới 2027 */
+export const NEW_YEAR_BANNER_MESSAGE =
+  "🎉 Chúc mừng năm mới 2027! Evonhub sẽ ra mắt các khóa học mới trong năm 2027, cùng đón chờ nhé!";
+
+export const NEW_YEAR_BANNER_REPEAT_COUNT = 3;

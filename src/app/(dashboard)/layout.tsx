@@ -2,8 +2,12 @@
 import { useUserContext } from "@/components/user-context";
 import {
   FeatureAnnouncementDialog,
-  SunsetBanner,
+  MarqueeBanner,
 } from "@/modules/announcement/components";
+import {
+  SUNSET_BANNER_MESSAGE,
+  SUNSET_BANNER_REPEAT_COUNT,
+} from "@/modules/announcement/constants";
 // Import thẳng từ file: barrel của chat kéo theo code của trang chat
 import { ChatHostBubble } from "@/modules/chat/components/chat-host-bubble";
 import { CHAT_HOST_ROLES } from "@/modules/chat/constants/chat-role.constants";
@@ -18,7 +22,6 @@ import { Sidebar } from "@/shared/components/common/sidebar";
 import { MobileNavigation } from "@/shared/components/common/mobile-navigation";
 import {
   CHAT_PATH,
-  IS_CATALOG_ENABLED,
   IS_CHAT_ENABLED,
   IS_SUNSET_BANNER_ENABLED,
 } from "@/shared/constants/common.constants";
@@ -81,7 +84,13 @@ export default function DashboardLayout({
           )}
         >
           {/* Báo Evonhub ngưng khóa Evondev. Trang học không hiện: đang học thì không chen chữ chạy */}
-          {IS_SUNSET_BANNER_ENABLED && !isLessonPage && <SunsetBanner />}
+          {IS_SUNSET_BANNER_ENABLED && !isLessonPage && (
+            <MarqueeBanner
+              message={SUNSET_BANNER_MESSAGE}
+              repeatCount={SUNSET_BANNER_REPEAT_COUNT}
+              className="mb-4 sm:mb-6"
+            />
+          )}
           {children}
           {/* Trang học bài thoát bằng logo trên header, không cần thanh dưới */}
           {!isLessonPage && (
@@ -93,11 +102,8 @@ export default function DashboardLayout({
           {IS_CHAT_ENABLED && chatHost && !isChatHostViewer && (
             <ChatHostBubble host={chatHost} />
           )}
-          {/* Trang học không bật: đang xem video thì để trang khác mới giới thiệu.
-              Tắt danh sách khóa thì video cũng ẩn, tắt luôn hộp */}
-          <FeatureAnnouncementDialog
-            isEnabled={IS_CATALOG_ENABLED && !isLessonPage}
-          />
+          {/* Trang học không bật: đang xem video thì để trang khác mới hiện hộp */}
+          <FeatureAnnouncementDialog isEnabled={!isLessonPage} />
         </section>
       </Main>
     </>

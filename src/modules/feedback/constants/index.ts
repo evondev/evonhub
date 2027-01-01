@@ -15,10 +15,10 @@ export const FEEDBACK_SEARCH_USER_LIMIT = 200;
 export const FEEDBACK_SKELETON_ROW_COUNT = 5;
 
 /**
- * Tự bật hộp góp ý khi vào web (đợt hỏi nội dung YouTube từ 2026-12-31).
- * Nút "Góp ý" trên header luôn mở được. Tắt thì đổi thành false
+ * Tự bật hộp góp ý khi vào web. Tắt từ 2027-01-01 cùng nút "Góp ý" trên header
+ * (`IS_FEEDBACK_ENABLED`). Bật lại thì đổi thành true
  */
-export const IS_FEEDBACK_AUTO_PROMPT_ENABLED = true;
+export const IS_FEEDBACK_AUTO_PROMPT_ENABLED = false;
 
 /**
  * Ngày bắt đầu đợt khảo sát đang chạy. Chỉ góp ý gửi từ ngày này mới tính là

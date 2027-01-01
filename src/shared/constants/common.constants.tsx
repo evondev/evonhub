@@ -54,6 +54,10 @@ export const IS_LANDING_ENABLED = false;
 // (trừ trang học). Đang tạm ẩn; hiện lại thì đổi thành true
 export const IS_SUNSET_BANNER_ENABLED = false;
 
+// Nút "Góp ý" trên header và hộp góp ý. Đang tắt (2027-01-01, thay bằng hộp chúc
+// mừng năm mới); bật lại thì đổi thành true
+export const IS_FEEDBACK_ENABLED = false;
+
 // Trang luyện nói tiếng Anh, mở ở tab mới từ sidebar
 export const SPEAK_NOW_URL = "https://speaknowenglish.org";
 

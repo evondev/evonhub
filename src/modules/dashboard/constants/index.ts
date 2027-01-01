@@ -191,3 +191,12 @@ export const PREVIEW_STATE_LINKS: PreviewStateLink[] = [
   { state: "dang-tai-khach", label: "Tải (khách)" },
   { state: "loi", label: "Lỗi" },
 ];
+
+// Banner chữ chạy chúc mừng năm mới 2027 ở đầu dashboard. Ẩn thì đổi thành false
+export const IS_NEW_YEAR_BANNER_ENABLED = true;
+
+// Khối "Video mới" và "Khóa học miễn phí trên YouTube" ở đầu dashboard. Đang ẩn
+// (2027-01-01); hiện lại thì đổi thành true
+export const IS_LATEST_VIDEO_SECTION_ENABLED = false;
+
+export const IS_YOUTUBE_COURSE_SECTION_ENABLED = false;

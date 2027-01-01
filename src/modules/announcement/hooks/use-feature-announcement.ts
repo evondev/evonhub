@@ -3,12 +3,11 @@
 import { useUserContext } from "@/components/user-context";
 import { getUserByIdOptions } from "@/modules/user/services";
 import { FEATURE_ANNOUNCEMENT_ID } from "@/shared/constants/announcement.constants";
-import { QUERY_KEYS } from "@/shared/constants/react-query.constants";
 import { UserInfoData } from "@/shared/types/user.types";
 import { isFeatureAnnouncementPending } from "@/shared/utils/announcement.utils";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { fetchAnnouncedVideo, markFeatureAnnouncementSeen } from "../actions";
+import { markFeatureAnnouncementSeen } from "../actions";
 import { FEATURE_ANNOUNCEMENT_DELAY_MS } from "../constants";
 import {
   hasSeenAnnouncementLocally,
@@ -21,10 +20,8 @@ interface UseFeatureAnnouncementProps {
 }
 
 /**
- * Hộp giới thiệu video mới: bật đúng một lần cho mỗi người. Ghi "đã xem" ngay
- * lúc bật (server lẫn localStorage), nên đóng, bấm "Để sau", tải lại trang hay
- * đổi máy đều không bật lại. Chỉ tải video khi người này còn chưa xem; không lấy
- * được video thì không bật và cũng không ghi "đã xem"
+ * Hộp thông báo: bật đúng một lần cho mỗi người. Ghi "đã xem" ngay lúc bật
+ * (server lẫn localStorage), nên đóng, tải lại trang hay đổi máy đều không bật lại
  */
 export function useFeatureAnnouncement({
   isEnabled,
@@ -34,16 +31,9 @@ export function useFeatureAnnouncement({
   const [isOpen, setIsOpen] = useState(false);
   const isPending = isEnabled && isFeatureAnnouncementPending(userInfo);
   const clerkUserId = userInfo?.clerkId || "";
-  const { data: video } = useQuery({
-    queryKey: [QUERY_KEYS.GET_ANNOUNCED_VIDEO],
-    queryFn: () => fetchAnnouncedVideo(),
-    enabled: isPending,
-    staleTime: Infinity,
-  });
-  const isVideoReady = Boolean(video);
 
   useEffect(() => {
-    if (!isPending || !isVideoReady) return;
+    if (!isPending) return;
 
     // localStorage đọc trong effect: server không có, đọc lúc render sẽ lệch hydrate
     if (hasSeenAnnouncementLocally(clerkUserId)) return;
@@ -68,7 +58,7 @@ export function useFeatureAnnouncement({
     }, FEATURE_ANNOUNCEMENT_DELAY_MS);
 
     return () => clearTimeout(openAnnouncementTimer);
-  }, [isPending, isVideoReady, clerkUserId, queryClient]);
+  }, [isPending, clerkUserId, queryClient]);
 
-  return { isOpen, setIsOpen, video };
+  return { isOpen, setIsOpen };
 }
